@@ -60,6 +60,7 @@ Task IDs are filled by the planner; each row below is a requirement or decision 
 | TBD | TBD | TBD | Accessibility | — | walk lines read in order after the "Last sync" heading and status line, no new tab stop, no sideways scroll at 375, axe clean with contrast exempt (Phase 11 gap) | browser | `php artisan test --compact tests/Feature/Filament/BusinessFolderWalkLinesBrowserTest.php` | ❌ W0 | ⬜ pending |
 | TBD | TBD | TBD | Strings | — | no `!` or em dash in any gate-produced string | unit | `php artisan test --compact tests/Unit/Icm/WalkWordsTest.php` | ❌ W0 | ⬜ pending |
 | TBD | TBD | TBD | Map | — | cards citing changed files updated in the same commit | command | `python3 ~/Projects/cartographer/tools/check_map.py ~/Projects/ops-platform --extra-root examples/example-hvac` | ✅ | ⬜ pending |
+| 10-12-01 | 10-12 | 10 | D-28 | T-10-42, T-10-43, T-10-44 | the approved bars, the two triage rewords and Ian's live recording land together; D-14 (45 of 45, 20 of 20) and D-19 hold by replay | feature | `php artisan test --compact tests/Feature/Walks tests/Unit/SendRule/TriageReadingTest.php tests/Feature/FrontDesk/GateTest.php tests/Feature/FrontDesk/HeldCodeAnswerTest.php tests/Feature/FrontDesk/AnsweredDraftTest.php tests/Feature/FrontDesk/HoldingReplyTest.php tests/Feature/Icm/TriageValidationTest.php` | ✅ | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 

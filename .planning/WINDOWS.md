@@ -1,10 +1,10 @@
 ---
 schema_version: 1
-open_count: 60
+open_count: 55
 waived_count: 1
-fixed_count: 44
+fixed_count: 49
 total_count: 105
-last_updated: 2026-11-27T19:37:59.751Z
+last_updated: 2026-12-10T23:43:45.655Z
 ---
 
 # Broken Windows Ledger
@@ -110,16 +110,16 @@ last_updated: 2026-11-27T19:37:59.751Z
 | 93 | 10 | unrun-verify | app/Console/Commands/WalksRecord.php |  | walks:record has never run against the live model and Jev; every test uses the suite's fakes, so Ian's first live recording (and a live --variant and --export run) is the check of the real providers (10-06 hand check) | open |  | 2026-11-26T19:58:07.587Z |  |
 | 94 | 10 | unrun-verify | resources/views/filament/pages/business-folder.blade.php |  | Keyboard-only and VoiceOver walk of the Business Folder page over a rejected sync with a failed walk line and an unrecorded line (10-11 hand check, UI-SPEC accessibility backstop) not run by the executor; left for end-of-phase UAT | open |  | 2026-11-26T20:10:01.553Z |  |
 | 95 | 10 | unrun-verify | tests/Feature/Walks/DanaEndToEndTest.php |  | Plan 10-07 human-check: after Ian pushes the phase branch, the CI pgsql leg is green for DanaEndToEndTest and the full suite (the walk world is in-memory SQLite while the live connection is Postgres; the folder-copy strip in tests/Pest.php touches every Feature test) | open |  | 2026-11-26T23:30:27.748Z |  |
-| 96 | 10 | stub | tests/Fixtures/walks/dana.json |  | Dana's committed recording is a placeholder made with the suite's scripted model and classifier (source placeholder, fingerprint null); intended, replaced by Ian's walks:record --export live run (10-07, 10 D-17) | open |  | 2026-11-26T23:30:27.849Z |  |
+| 96 | 10 | stub | tests/Fixtures/walks/dana.json |  | Dana's committed recording is a placeholder made with the suite's scripted model and classifier (source placeholder, fingerprint null); intended, replaced by Ian's walks:record --export live run (10-07, 10 D-17) | fixed |  | 2026-11-26T23:30:27.849Z | 2026-12-10T23:43:45.281Z |
 | 97 | 10 | unrun-verify | tests/Feature/Walks/ExampleWalksTest.php |  | CI pgsql leg for ExampleWalksTest and the full suite after Ian pushes the branch; Postgres is not available here (10-08) | open |  | 2026-11-27T01:59:59.387Z |  |
-| 98 | 10 | stub | tests/Fixtures/walks |  | The eight example walk fixtures (plain-first-texts, booked-time-question, link-again, price-question, discount-question, promise-question, complaint, asks-for-person) are placeholders made with the suite's scripted model and classifier (source placeholder, fingerprint null); intended, replaced by Ian's walks:record --export live run (10-08, 10 D-17) | open |  | 2026-11-27T01:59:59.477Z |  |
-| 99 | 10 | stub | tests/Fixtures/calibration/calibration-set.json |  | Eight calibration items hold placeholder scores (three plain intake answers and the five risky texts), not measurements; Ian's walks:record --calibration run replaces them (D-17 step 2) | open |  | 2026-11-27T15:05:34.310Z |  |
-| 100 | 10 | unrun-verify | app/Console/Commands/WalksRecord.php |  | walks:record --calibration has not been run against the live Jev; it is Ian's own run (D-17 step 2) and a GSD run never makes it | open |  | 2026-11-27T15:05:34.397Z |  |
+| 98 | 10 | stub | tests/Fixtures/walks |  | The eight example walk fixtures (plain-first-texts, booked-time-question, link-again, price-question, discount-question, promise-question, complaint, asks-for-person) are placeholders made with the suite's scripted model and classifier (source placeholder, fingerprint null); intended, replaced by Ian's walks:record --export live run (10-08, 10 D-17) | fixed |  | 2026-11-27T01:59:59.477Z | 2026-12-10T23:43:45.372Z |
+| 99 | 10 | stub | tests/Fixtures/calibration/calibration-set.json |  | Eight calibration items hold placeholder scores (three plain intake answers and the five risky texts), not measurements; Ian's walks:record --calibration run replaces them (D-17 step 2) | fixed |  | 2026-11-27T15:05:34.310Z | 2026-12-10T23:43:45.468Z |
+| 100 | 10 | unrun-verify | app/Console/Commands/WalksRecord.php |  | walks:record --calibration has not been run against the live Jev; it is Ian's own run (D-17 step 2) and a GSD run never makes it | fixed |  | 2026-11-27T15:05:34.397Z | 2026-12-10T23:43:45.564Z |
 | 101 | 10 | unrun-verify | resources/views/filament/pages/business-folder.blade.php |  | Keyboard-only and VoiceOver walk of the Business Folder page over a rejected sync with a failed walk line and an unrecorded line, at end-of-phase UAT (10-10; automated axe checks catch only part of WCAG) | open |  | 2026-11-27T19:37:59.382Z |  |
 | 102 | 10 | unrun-verify | app/Icm/FolderSync.php |  | Sync Now on the example folder after Ian's recording: time the gate with the shipped walk set and confirm the page shows Filament's loading state and no timeout, at UAT (10-10) | open |  | 2026-11-27T19:37:59.480Z |  |
 | 103 | 10 | unrun-verify | resources/views/filament/pages/business-folder.blade.php |  | Phone walk of the Business Folder page with walk lines: no sideways scroll on a real phone; looks-only findings go to .planning/todos/pending/2026-10-17-phone-design-pass.md (10-10) | open |  | 2026-11-27T19:37:59.571Z |  |
 | 104 | 10 | unrun-verify | tests/Feature/Filament/BusinessFolderWalkLinesBrowserTest.php |  | After Ian pushes the phase branch, both CI legs (sqlite and pgsql) green with the browser tests included; Postgres is not available here (10-10) | open |  | 2026-11-27T19:37:59.662Z |  |
-| 105 | 10 | unrun-verify | docs/SETUP.md |  | Section 14's recording and decision commands are written from the source of walks:record and walks:report and have not been run against the live model and Jev; the run is Ian's own (D-17, 10-10) | open |  | 2026-11-27T19:37:59.751Z |  |
+| 105 | 10 | unrun-verify | docs/SETUP.md |  | Section 14's recording and decision commands are written from the source of walks:record and walks:report and have not been run against the live model and Jev; the run is Ian's own (D-17, 10-10) | fixed |  | 2026-11-27T19:37:59.751Z | 2026-12-10T23:43:45.655Z |
 
 ````json
 [
@@ -1365,10 +1365,10 @@ last_updated: 2026-11-27T19:37:59.751Z
     "file": "tests/Fixtures/walks/dana.json",
     "line": null,
     "description": "Dana's committed recording is a placeholder made with the suite's scripted model and classifier (source placeholder, fingerprint null); intended, replaced by Ian's walks:record --export live run (10-07, 10 D-17)",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-11-26T23:30:27.849Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-10T23:43:45.281Z",
     "milestone": "v2.0"
   },
   {
@@ -1391,10 +1391,10 @@ last_updated: 2026-11-27T19:37:59.751Z
     "file": "tests/Fixtures/walks",
     "line": null,
     "description": "The eight example walk fixtures (plain-first-texts, booked-time-question, link-again, price-question, discount-question, promise-question, complaint, asks-for-person) are placeholders made with the suite's scripted model and classifier (source placeholder, fingerprint null); intended, replaced by Ian's walks:record --export live run (10-08, 10 D-17)",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-11-27T01:59:59.477Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-10T23:43:45.372Z",
     "milestone": "v2.0"
   },
   {
@@ -1404,10 +1404,10 @@ last_updated: 2026-11-27T19:37:59.751Z
     "file": "tests/Fixtures/calibration/calibration-set.json",
     "line": null,
     "description": "Eight calibration items hold placeholder scores (three plain intake answers and the five risky texts), not measurements; Ian's walks:record --calibration run replaces them (D-17 step 2)",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-11-27T15:05:34.310Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-10T23:43:45.468Z",
     "milestone": "v2.0"
   },
   {
@@ -1417,10 +1417,10 @@ last_updated: 2026-11-27T19:37:59.751Z
     "file": "app/Console/Commands/WalksRecord.php",
     "line": null,
     "description": "walks:record --calibration has not been run against the live Jev; it is Ian's own run (D-17 step 2) and a GSD run never makes it",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-11-27T15:05:34.397Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-10T23:43:45.564Z",
     "milestone": "v2.0"
   },
   {
@@ -1482,10 +1482,10 @@ last_updated: 2026-11-27T19:37:59.751Z
     "file": "docs/SETUP.md",
     "line": null,
     "description": "Section 14's recording and decision commands are written from the source of walks:record and walks:report and have not been run against the live model and Jev; the run is Ian's own (D-17, 10-10)",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-11-27T19:37:59.751Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-10T23:43:45.655Z",
     "milestone": "v2.0"
   }
 ]
