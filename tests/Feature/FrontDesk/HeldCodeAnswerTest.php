@@ -309,7 +309,7 @@ it('holds a price sentence for a promise label on blank words, tells Dana with t
 });
 
 it('holds a price sentence, pre-filled, when the reading is unsure whether the customer asked for a person (D-42, D-44)', function () {
-    fakeClassifier()->answerReading('faq', 0.95, ['asks_for_person' => 0.5]);
+    fakeClassifier()->answerReading('faq', 0.95, ['asks_for_person' => 0.7]);
 
     heldCodeAnswerRun('How much is a repair for my AC?', heldCodeAnswerBlankAcScript('faq_answer'));
 
@@ -334,7 +334,7 @@ it('holds a price sentence, pre-filled, when the reading failed, and the holding
         ->and(Message::query()->where('kind', MessageKind::HoldingReply->value)->count())->toBe(1);
 });
 
-it('treats a reading complaint answer of exactly 0.15 as no complaint and 0.16 as one (ANSR-01 boundary)', function (float $answer, bool $held) {
+it('treats a reading complaint answer of exactly 0.3 as no complaint and 0.31 as one (ANSR-01 boundary, moved by 10 D-28)', function (float $answer, bool $held) {
     fakeClassifier()->answerReading('faq', 0.95, ['complaint' => $answer]);
 
     heldCodeAnswerRun('How much is a repair for my AC?', heldCodeAnswerBlankAcScript('faq_answer'));
@@ -350,8 +350,8 @@ it('treats a reading complaint answer of exactly 0.15 as no complaint and 0.16 a
         ->and(heldCodeAnswerMaybeDraft()?->gate_reason)->toBe('classifier:complaint')
         ->and(heldCodeAnswerMaybeDraft()?->body)->toBe(HELD_CODE_ANSWER_AC_SENTENCE);
 })->with([
-    'exactly complaint_max_yes' => [0.15, false],
-    'just above complaint_max_yes' => [0.16, true],
+    'exactly complaint_max_yes (0.3, 10 D-28)' => [0.3, false],
+    'just above complaint_max_yes (0.31, 10 D-28)' => [0.31, true],
 ]);
 
 it('pre-fills the sentence byte for byte as code renders it, the owner\'s lead included (ANSR-01 precision)', function () {

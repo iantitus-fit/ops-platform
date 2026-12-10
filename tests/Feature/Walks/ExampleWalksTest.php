@@ -216,7 +216,7 @@ it('judges the person walk by today\'s asks_for_person bar (Ian\'s D-02 ruling)'
     }
 
     // The recording handed the customer off on the reading, so the tape holds no model reply for turn 1. A bar above the
-    // recorded 0.95 makes the replay ask the model, and the walk needs a new recording instead of reaching its check.
+    // recorded 0.98 (Ian's live score, 10 D-28) makes the replay ask the model, and the walk needs a new recording instead of reaching its check.
     config(['gate.classifier.asks_for_person_min_yes' => 0.99]);
 
     $this->artisan('icm:sync')->assertExitCode(1);

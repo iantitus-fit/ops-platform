@@ -578,7 +578,7 @@ it('still closes a price draft whose words check and customer reading are both c
         ->and(Message::query()->where('status', MessageStatus::Draft->value)->count())->toBe(0);
 });
 
-it('closes a price draft as answered when its run read the complaint at exactly 0.15, and never at 0.16 (ANSR-03 boundary)', function (float $complaint, bool $closes) {
+it('closes a price draft as answered when its run read the complaint at exactly 0.3, and never at 0.31 (ANSR-03 boundary, moved by 10 D-28)', function (float $complaint, bool $closes) {
     fakeClassifier()->answerReading('faq', 0.95, ['complaint' => $complaint]);
 
     answeredDraftQuestionHeld('How much for a new unit?', ['reply' => 'Mike will text you a price for a new unit.', 'label' => 'price']);
@@ -595,8 +595,8 @@ it('closes a price draft as answered when its run read the complaint at exactly 
     expect($waiting->resolution === DraftResolution::Answered)->toBe($closes)
         ->and(Message::query()->where('status', MessageStatus::Draft->value)->count())->toBe($closes ? 0 : 1);
 })->with([
-    'exactly 0.15' => [0.15, true],
-    'at 0.16' => [0.16, false],
+    'exactly 0.3 (10 D-28)' => [0.3, true],
+    'at 0.31 (10 D-28)' => [0.31, false],
 ]);
 
 /**

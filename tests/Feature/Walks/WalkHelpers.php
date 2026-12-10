@@ -361,11 +361,12 @@ function exampleWalkNames(): array
  * The suite's own fakes, scripted for one of the example business's walks (D-12): the front desk model's replies in the
  * order the walk's customer texts arrive, and Jev's raw scores for the readings and the words checks, each queued in the
  * order the front desk asks for them. A walk that is handed to the owner before the model is asked uses only its reading.
- * These scores are placeholders meeting today's bars, never measurements; Ian's live walks:record --export replaces them.
+ * These scores are scripted stand-ins meeting today's bars, never measurements. The committed fixtures now hold Ian's live
+ * recording (10 D-28); these fakes remain the suite's own scripted stand-ins for tests that need a walk without it.
  * A walk that fails under these fakes is fixed here, never by loosening the walk's own checks.
  *
  * Plain first texts gives turn 1's reading a complaint score of 0.05: above every default score the suite uses (the
- * words checks reach 0.0117, the intent share at confidence 0.93) and under the shipped complaint_max_yes of 0.15, and
+ * words checks reach 0.0117, the intent share at confidence 0.93) and under the shipped complaint_max_yes of 0.3 (10 D-28), and
  * distinct from Dana's 0.04, so a test that lowers the bar to a number between them trips on this walk's own recorded
  * score and not on a default.
  */

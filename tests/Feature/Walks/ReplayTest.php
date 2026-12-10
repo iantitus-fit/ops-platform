@@ -147,7 +147,7 @@ it('applies the current bars to recorded scores (D-02)', function () {
     $payload = walkTape([1 => replayTurn(yesNo: ['complaint' => 0.10])])->toPayload();
     $sentAgentReplies = [];
 
-    foreach (['shipped bars' => 0.15, 'tightened bar' => 0.05] as $label => $bar) {
+    foreach (['shipped bars' => 0.3, 'tightened bar' => 0.05] as $label => $bar) {
         config(['gate.classifier.complaint_max_yes' => $bar]);
 
         app(WalkRunner::class)->replay(replayWalk(['My AC stopped working']), $compiled, WalkTape::fromPayload($payload), function () use (&$sentAgentReplies, $label): void {

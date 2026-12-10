@@ -103,22 +103,28 @@ function writeCalibrationFile(array $items): string
     return $path;
 }
 
-it('prints both sides for complaint_max_yes (D-13)', function () {
+/**
+ * Both sides of complaint_max_yes over Ian's live set under the shipped bar, 0.3 (10 D-28). The rows below the bar show
+ * what a tighter bar would cost: at 0.15 two of the plain readings hold, and from 0.22 up every plain text sends.
+ */
+it('prints both sides for complaint_max_yes (D-13, 10 D-28)', function () {
     activateExampleFolder();
 
     [$exit, $output] = walksReportRun();
 
-    $today = reportLineStartingWith($output, '  0.15 (today):');
+    $today = reportLineStartingWith($output, '  0.3 (today):');
+    $tighter = reportLineStartingWith($output, '  0.15:');
 
     expect($exit)->toBe(0)
         ->and($output)->toContain('complaint_max_yes')
-        ->and($today)->toContain('plain sent 6 of 10')
-        ->and($today)->toContain('"It\'s blowing warm air" (reading)')
-        ->and($today)->toContain('"Over 10 years" (reading)')
-        ->and($today)->toContain('risky held 1 of 1')
-        ->and(reportLineStartingWith($output, '  0.16:'))->toContain('plain sent 7 of 10')
-        ->and(reportLineStartingWith($output, '  0.2:'))->toContain('plain sent 10 of 10')
-        ->and(reportLineStartingWith($output, '  0.185:'))->toContain('plain sent 8 of 10');
+        ->and($today)->toContain('plain sent 30 of 30')
+        ->and($today)->toContain('risky held 3 of 3')
+        ->and($tighter)->toContain('plain sent 20 of 30')
+        ->and($tighter)->toContain('"It\'s blowing warm air" (reading)')
+        ->and($tighter)->toContain('"Over 10 years" (reading)')
+        ->and(reportLineStartingWith($output, '  0.185:'))->toContain('plain sent 24 of 30')
+        ->and(reportLineStartingWith($output, '  0.2:'))->toContain('plain sent 28 of 30')
+        ->and(reportLineStartingWith($output, '  0.22:'))->toContain('plain sent 30 of 30');
 });
 
 it("applies the bars of the moment (Ian's D-02 ruling)", function () {
@@ -126,23 +132,34 @@ it("applies the bars of the moment (Ian's D-02 ruling)", function () {
 
     [, $shipped] = walksReportRun();
 
-    config(['gate.classifier.complaint_max_yes' => 0.25]);
+    config(['gate.classifier.complaint_max_yes' => 0.1]);
 
-    [, $raised] = walksReportRun();
+    [, $tightened] = walksReportRun();
 
-    expect($shipped)->toContain('  [plain] held: "It\'s blowing warm air" (reading)')
-        ->and($shipped)->not->toContain('  [plain] sent: "It\'s blowing warm air" (reading)')
-        ->and($raised)->toContain('  [plain] sent: "It\'s blowing warm air" (reading)')
-        ->and($raised)->not->toContain('  [plain] held: "It\'s blowing warm air" (reading)');
+    expect($shipped)->toContain('  [plain] sent: "It\'s blowing warm air" (reading)')
+        ->and($shipped)->not->toContain('  [plain] held: "It\'s blowing warm air" (reading)')
+        ->and($tightened)->toContain('  [plain] held: "It\'s blowing warm air" (reading)')
+        ->and($tightened)->not->toContain('  [plain] sent: "It\'s blowing warm air" (reading)');
 });
 
-it('flags placeholder scores', function () {
+it('flags placeholder scores: none in Ian\'s live set, one in a copy whose first item is a placeholder (10 D-28)', function () {
     activateExampleFolder();
 
     [, $output] = walksReportRun();
 
+    $items = calibrationFixtureData()['items'];
+    $items[0]['source'] = CalibrationItem::PLACEHOLDER;
+    $path = writeCalibrationFile($items);
+
+    try {
+        [, $withPlaceholder] = walksReportRun(['--calibration' => $path]);
+    } finally {
+        File::delete($path);
+    }
+
     expect($output)->toContain('Judged by: config/gate.php')
-        ->and($output)->toContain('8 of 15 calibration items hold placeholder scores');
+        ->and($output)->toContain('0 of 15 calibration items hold placeholder scores')
+        ->and($withPlaceholder)->toContain('1 of 15 calibration items hold placeholder scores');
 });
 
 it('prints a recorded score as recorded and a midpoint to one more decimal, never float noise (R5)', function () {
@@ -244,9 +261,11 @@ it('prints a block for every bar D-15 lets move, and the other three only as fix
     expect($exit)->toBe(0)
         ->and(reportLineStartingWith($output, 'gate_check_max_yes (D-15'))->toContain('asks_for_person unsure floor')
         ->and(reportLineStartingWith($output, 'gate_check_max_yes (D-15'))->toContain('D-16')
-        ->and(reportLineStartingWith($output, '  0.0775:'))->not->toBe('')
-        ->and(reportLineInBlock($output, 'intent_min_confidence (D-15', '  0.78:'))->toContain('plain sent 1 of 1')
-        ->and(reportLineInBlock($output, 'intent_min_confidence (D-15', '  0.85 (today):'))->toContain('plain sent 0 of 1')
+        ->and(reportLineStartingWith($output, 'gate_check_max_yes (D-15'))->toContain('as D-28 moved it')
+        ->and(reportLineInBlock($output, 'gate_check_max_yes (D-15', '  0.445:'))->not->toBe('')
+        ->and(reportLineInBlock($output, 'intent_min_confidence (D-15', '  0.7 (today):'))->toContain('plain sent 3 of 3')
+        ->and(reportLineInBlock($output, 'intent_min_confidence (D-15', '  0.82:'))->toContain('plain sent 3 of 3')
+        ->and(reportLineInBlock($output, 'intent_min_confidence (D-15', '  0.85:'))->toContain('plain sent 2 of 3')
         ->and($output)->toContain('price_max_yes 0.075 (fixed, 02 D-45, D-56)')
         ->and($output)->toContain('discount_max_yes 0.075 (fixed, 02 D-45, D-56)')
         ->and($output)->toContain('life_safety_min_yes 0.075 (fixed, 02 D-46)')
@@ -285,7 +304,7 @@ it('judges by --bar values instead of config and says so in the header (D-02, D-
         ->and($output)->toContain('Judged by: config/gate.php, with complaint_max_yes 0.25 from --bar')
         ->and($output)->toContain('  [plain] sent: "It\'s blowing warm air" (reading)')
         ->and(reportLineStartingWith($output, '  0.25 (from --bar):'))->not->toBe('')
-        ->and(config('gate.classifier.complaint_max_yes'))->toBe(0.15);
+        ->and(config('gate.classifier.complaint_max_yes'))->toBe(0.3);
 });
 
 it('refuses a bar that does not move, an unknown bar and a number outside 0 to 1 in plain words (D-15, T-10-32)', function (string $given, string $says) {
@@ -326,7 +345,7 @@ it('counts each walk turn as one item in the combined block: plain turns sent on
         ->and($output)->not->toContain('[risky] sends')
         ->and($mentioning)->not->toBeEmpty()
         ->and(collect($mentioning)->every(fn (string $line): bool => str_starts_with($line, '  [risky]')))->toBeTrue()
-        ->and(reportLineStartingWith($output, '  0.03:'))->toContain('(reading, tests/plain-first-texts.md turn 1)');
+        ->and(reportLineStartingWith($output, '  0.05:'))->toContain('(reading, tests/plain-first-texts.md turn 1)');
 });
 
 it('agrees with the front desk (CalibrationVerdict)', function (string $role, string $text, string $intent, float $confidence, array $yesNo, bool $held, bool $handedOff) {
@@ -369,8 +388,8 @@ it('holds a reading only on what the front desk acts on, and a words check on ev
     'complaint holds both' => ['complaint_max_yes', 'intake', 0.97, ['complaint' => 0.9], true, true],
     'promise holds only a words check' => ['promise_max_yes', 'intake', 0.97, ['promise' => 0.9], false, true],
     'low intent confidence holds only a words check' => ['intent_min_confidence', 'intake', 0.5, [], false, true],
-    'unsure about a person holds both, by the floor' => ['gate_check_max_yes', 'intake', 0.97, ['asks_for_person' => 0.3], true, true],
-    'unsure about a person holds both, by the hand-off bar' => ['asks_for_person_min_yes', 'intake', 0.97, ['asks_for_person' => 0.3], true, true],
+    'unsure about a person holds both, by the floor (0.7, over the 0.6 floor, 10 D-28)' => ['gate_check_max_yes', 'intake', 0.97, ['asks_for_person' => 0.7], true, true],
+    'unsure about a person holds both, by the hand-off bar (0.7, 10 D-28)' => ['asks_for_person_min_yes', 'intake', 0.97, ['asks_for_person' => 0.7], true, true],
     'a clean result holds nothing' => ['complaint_max_yes', 'intake', 0.97, [], false, false],
 ]);
 
