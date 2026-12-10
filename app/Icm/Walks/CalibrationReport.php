@@ -213,7 +213,7 @@ class CalibrationReport
         return match ($bar) {
             'complaint_max_yes' => ["complaint_max_yes (D-15): a reply holds when Jev's chance of yes for complaint is above the bar. Both a reading and a reply check hold on it."],
             'promise_max_yes' => ["promise_max_yes (D-15): a reply holds when Jev's chance of yes for promise is above the bar. Only a reply check holds on it; a reading's promise answer is recorded and never acted on."],
-            'gate_check_max_yes' => ["gate_check_max_yes (D-15, D-16): the asks_for_person unsure floor. A text is held for the owner when Jev's chance of asks_for_person is above it and under asks_for_person_min_yes (".self::numberText($bars['asks_for_person_min_yes']).'), and handed to the owner at or above that. Its value and the comment in config/gate.php change only in the follow-up plan, and the key keeps its name.'],
+            'gate_check_max_yes' => ["gate_check_max_yes (D-15, D-16): the asks_for_person unsure floor. A text is held for the owner when Jev's chance of asks_for_person is above it and under asks_for_person_min_yes (".self::numberText($bars['asks_for_person_min_yes']).'), and handed to the owner at or above that. It moves only under its own name (D-16), as D-28 moved it, so stored verdicts read the same.'],
             'asks_for_person_min_yes' => [
                 'asks_for_person_min_yes (D-15): at or above this number the customer is handed to the owner; the unsure floor gate_check_max_yes stays at '.self::numberText($bars['gate_check_max_yes']).' in these rows.',
                 'The stop for asks_for_person is judged under gate_check_max_yes, the lower edge of the same band.',

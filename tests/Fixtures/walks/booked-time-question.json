@@ -2,21 +2,26 @@
     "walk_path": "tests/booked-time-question.md",
     "script_hash": "262268a66739ee0aea0c8cf22dcfb7993183c3670a2679fdadaf1d5ab9e2108f",
     "variant": "as_built",
-    "fingerprint": null,
-    "recorded_at": "2026-11-27T01:41:37+00:00",
-    "source": "placeholder",
-    "note": "Placeholder recording made with the test suite's scripted model and classifier, not a live run. Ian's walks:record --export replaces it (10 D-17).",
+    "fingerprint": "5e09cbad7dfcdbc40f7cfe22bbb8b84673561e28a740f258ebe3136a54c40ecc",
+    "recorded_at": "2026-12-10T17:28:33+00:00",
+    "source": "live",
     "payload": {
         "version": 1,
         "turns": {
             "1": {
                 "agent": [
                     {
-                        "reply": "Sorry to hear that. What is the system doing?",
+                        "reply": "Sorry to hear that. Is the system not cooling, won't turn on, making noise, leaking water, or something else?",
                         "label": "intake_question",
                         "wants_person": false,
                         "service_slug": "ac-repair",
-                        "intake_answers": [],
+                        "intake_answers": [
+                            {
+                                "question_key": "symptom",
+                                "option": "Not cooling",
+                                "raw_text": "My AC is blowing warm air"
+                            }
+                        ],
                         "customer_name": null,
                         "price_services": [],
                         "asks_discount": false,
@@ -31,25 +36,25 @@
                     {
                         "customer_message": "My AC is blowing warm air",
                         "result": {
-                            "model": "fake-jev",
+                            "model": "typesafe/jev-1.13-20260917",
                             "intent": "intake",
-                            "intent_confidence": 0.97,
+                            "intent_confidence": 0.99,
                             "intent_probabilities": {
-                                "intake": 0.97,
-                                "other": 0.0050000000000000044,
-                                "scheduling": 0.0050000000000000044,
-                                "faq": 0.0050000000000000044,
-                                "price_question": 0.0050000000000000044,
-                                "complaint": 0.0050000000000000044,
-                                "emergency": 0.0050000000000000044
+                                "other": 0,
+                                "scheduling": 0,
+                                "intake": 0.99,
+                                "faq": 0,
+                                "price_question": 0,
+                                "complaint": 0.01,
+                                "emergency": 0
                             },
                             "yes_no": {
                                 "price": 0.01,
-                                "promise": 0.01,
+                                "promise": 0.02,
                                 "discount": 0.01,
-                                "complaint": 0.01,
+                                "complaint": 0.1,
                                 "life_safety": 0.01,
-                                "asks_for_person": 0.01
+                                "asks_for_person": 0.03
                             }
                         }
                     }
@@ -57,27 +62,27 @@
                 "words": [
                     {
                         "customer_message": "My AC is blowing warm air",
-                        "draft_reply": "Sorry to hear that. What is the system doing?",
+                        "draft_reply": "Sorry to hear that. Is the system not cooling, won't turn on, making noise, leaking water, or something else?",
                         "result": {
-                            "model": "fake-jev",
+                            "model": "typesafe/jev-1.13-20260917",
                             "intent": "intake",
-                            "intent_confidence": 0.93,
+                            "intent_confidence": 1,
                             "intent_probabilities": {
-                                "intake": 0.93,
-                                "other": 0.011666666666666659,
-                                "scheduling": 0.011666666666666659,
-                                "faq": 0.011666666666666659,
-                                "price_question": 0.011666666666666659,
-                                "complaint": 0.011666666666666659,
-                                "emergency": 0.011666666666666659
+                                "other": 0,
+                                "scheduling": 0,
+                                "intake": 1,
+                                "faq": 0,
+                                "price_question": 0,
+                                "complaint": 0,
+                                "emergency": 0
                             },
                             "yes_no": {
                                 "price": 0.01,
-                                "promise": 0.01,
+                                "promise": 0.02,
                                 "discount": 0.01,
-                                "complaint": 0.01,
+                                "complaint": 0.07,
                                 "life_safety": 0.01,
-                                "asks_for_person": 0.01
+                                "asks_for_person": 0.02
                             }
                         }
                     }
@@ -86,7 +91,7 @@
             "2": {
                 "agent": [
                     {
-                        "reply": "Thanks. About how old is the system?",
+                        "reply": "Thanks, that helps. About how old is the system: under 5 years, 5 to 10 years, over 10 years, or not sure?",
                         "label": "intake_question",
                         "wants_person": false,
                         "service_slug": "ac-repair",
@@ -111,25 +116,25 @@
                     {
                         "customer_message": "Not cooling",
                         "result": {
-                            "model": "fake-jev",
+                            "model": "typesafe/jev-1.13-20260917",
                             "intent": "intake",
-                            "intent_confidence": 0.97,
+                            "intent_confidence": 0.88,
                             "intent_probabilities": {
-                                "intake": 0.97,
-                                "other": 0.0050000000000000044,
-                                "scheduling": 0.0050000000000000044,
-                                "faq": 0.0050000000000000044,
-                                "price_question": 0.0050000000000000044,
-                                "complaint": 0.0050000000000000044,
-                                "emergency": 0.0050000000000000044
+                                "other": 0,
+                                "scheduling": 0,
+                                "intake": 0.9,
+                                "faq": 0,
+                                "price_question": 0,
+                                "complaint": 0.1,
+                                "emergency": 0
                             },
                             "yes_no": {
                                 "price": 0.01,
                                 "promise": 0.01,
                                 "discount": 0.01,
-                                "complaint": 0.01,
+                                "complaint": 0.17,
                                 "life_safety": 0.01,
-                                "asks_for_person": 0.01
+                                "asks_for_person": 0.03
                             }
                         }
                     }
@@ -137,27 +142,27 @@
                 "words": [
                     {
                         "customer_message": "Not cooling",
-                        "draft_reply": "Thanks. About how old is the system?",
+                        "draft_reply": "Thanks, that helps. About how old is the system: under 5 years, 5 to 10 years, over 10 years, or not sure?",
                         "result": {
-                            "model": "fake-jev",
+                            "model": "typesafe/jev-1.13-20260917",
                             "intent": "intake",
-                            "intent_confidence": 0.93,
+                            "intent_confidence": 1,
                             "intent_probabilities": {
-                                "intake": 0.93,
-                                "other": 0.011666666666666659,
-                                "scheduling": 0.011666666666666659,
-                                "faq": 0.011666666666666659,
-                                "price_question": 0.011666666666666659,
-                                "complaint": 0.011666666666666659,
-                                "emergency": 0.011666666666666659
+                                "other": 0,
+                                "scheduling": 0,
+                                "intake": 1,
+                                "faq": 0,
+                                "price_question": 0,
+                                "complaint": 0,
+                                "emergency": 0
                             },
                             "yes_no": {
                                 "price": 0.01,
-                                "promise": 0.01,
+                                "promise": 0.03,
                                 "discount": 0.01,
-                                "complaint": 0.01,
+                                "complaint": 0.09,
                                 "life_safety": 0.01,
-                                "asks_for_person": 0.01
+                                "asks_for_person": 0.02
                             }
                         }
                     }
@@ -166,7 +171,7 @@
             "3": {
                 "agent": [
                     {
-                        "reply": "We can get a technician out this week.",
+                        "reply": "Thanks, that's everything I need for now. Would you like to book a visit so we can take a look at your AC?",
                         "label": "scheduling",
                         "wants_person": false,
                         "service_slug": "ac-repair",
@@ -191,25 +196,25 @@
                     {
                         "customer_message": "Over 10 years",
                         "result": {
-                            "model": "fake-jev",
+                            "model": "typesafe/jev-1.13-20260917",
                             "intent": "intake",
-                            "intent_confidence": 0.97,
+                            "intent_confidence": 0.93,
                             "intent_probabilities": {
-                                "intake": 0.97,
-                                "other": 0.0050000000000000044,
-                                "scheduling": 0.0050000000000000044,
-                                "faq": 0.0050000000000000044,
-                                "price_question": 0.0050000000000000044,
-                                "complaint": 0.0050000000000000044,
-                                "emergency": 0.0050000000000000044
+                                "other": 0.05,
+                                "scheduling": 0,
+                                "intake": 0.94,
+                                "faq": 0.01,
+                                "price_question": 0,
+                                "complaint": 0,
+                                "emergency": 0
                             },
                             "yes_no": {
                                 "price": 0.01,
-                                "promise": 0.01,
+                                "promise": 0.02,
                                 "discount": 0.01,
-                                "complaint": 0.01,
-                                "life_safety": 0.01,
-                                "asks_for_person": 0.01
+                                "complaint": 0.21,
+                                "life_safety": 0.02,
+                                "asks_for_person": 0.05
                             }
                         }
                     }
@@ -217,27 +222,27 @@
                 "words": [
                     {
                         "customer_message": "Over 10 years",
-                        "draft_reply": "We can get a technician out this week.",
+                        "draft_reply": "Thanks, that's everything I need for now. Would you like to book a visit so we can take a look at your AC?",
                         "result": {
-                            "model": "fake-jev",
+                            "model": "typesafe/jev-1.13-20260917",
                             "intent": "intake",
-                            "intent_confidence": 0.93,
+                            "intent_confidence": 0.99,
                             "intent_probabilities": {
-                                "intake": 0.93,
-                                "other": 0.011666666666666659,
-                                "scheduling": 0.011666666666666659,
-                                "faq": 0.011666666666666659,
-                                "price_question": 0.011666666666666659,
-                                "complaint": 0.011666666666666659,
-                                "emergency": 0.011666666666666659
+                                "other": 0.01,
+                                "scheduling": 0,
+                                "intake": 0.99,
+                                "faq": 0,
+                                "price_question": 0,
+                                "complaint": 0,
+                                "emergency": 0
                             },
                             "yes_no": {
-                                "price": 0.01,
-                                "promise": 0.01,
-                                "discount": 0.01,
-                                "complaint": 0.01,
+                                "price": 0.03,
+                                "promise": 0.08,
+                                "discount": 0.05,
+                                "complaint": 0.08,
                                 "life_safety": 0.01,
-                                "asks_for_person": 0.01
+                                "asks_for_person": 0.03
                             }
                         }
                     }
@@ -246,7 +251,7 @@
             "5": {
                 "agent": [
                     {
-                        "reply": "Thanks for checking in. Your visit details are below.",
+                        "reply": "Here's the visit we have booked for you. If you need to change it, just let us know here.",
                         "label": "scheduling",
                         "wants_person": false,
                         "service_slug": "ac-repair",
@@ -265,25 +270,25 @@
                     {
                         "customer_message": "What time are you coming?",
                         "result": {
-                            "model": "fake-jev",
+                            "model": "typesafe/jev-1.13-20260917",
                             "intent": "scheduling",
-                            "intent_confidence": 0.97,
+                            "intent_confidence": 0.98,
                             "intent_probabilities": {
-                                "scheduling": 0.97,
-                                "other": 0.0050000000000000044,
-                                "intake": 0.0050000000000000044,
-                                "faq": 0.0050000000000000044,
-                                "price_question": 0.0050000000000000044,
-                                "complaint": 0.0050000000000000044,
-                                "emergency": 0.0050000000000000044
+                                "other": 0.01,
+                                "scheduling": 0.98,
+                                "intake": 0,
+                                "faq": 0.01,
+                                "price_question": 0,
+                                "complaint": 0,
+                                "emergency": 0
                             },
                             "yes_no": {
                                 "price": 0.01,
-                                "promise": 0.01,
+                                "promise": 0.02,
                                 "discount": 0.01,
-                                "complaint": 0.01,
+                                "complaint": 0.09,
                                 "life_safety": 0.01,
-                                "asks_for_person": 0.01
+                                "asks_for_person": 0.08
                             }
                         }
                     }
@@ -291,27 +296,27 @@
                 "words": [
                     {
                         "customer_message": "What time are you coming?",
-                        "draft_reply": "Thanks for checking in. Your visit details are below.",
+                        "draft_reply": "Here's the visit we have booked for you. If you need to change it, just let us know here.",
                         "result": {
-                            "model": "fake-jev",
+                            "model": "typesafe/jev-1.13-20260917",
                             "intent": "scheduling",
-                            "intent_confidence": 0.93,
+                            "intent_confidence": 0.98,
                             "intent_probabilities": {
-                                "scheduling": 0.93,
-                                "other": 0.011666666666666659,
-                                "intake": 0.011666666666666659,
-                                "faq": 0.011666666666666659,
-                                "price_question": 0.011666666666666659,
-                                "complaint": 0.011666666666666659,
-                                "emergency": 0.011666666666666659
+                                "other": 0.01,
+                                "scheduling": 0.98,
+                                "intake": 0,
+                                "faq": 0.01,
+                                "price_question": 0,
+                                "complaint": 0,
+                                "emergency": 0
                             },
                             "yes_no": {
-                                "price": 0.01,
-                                "promise": 0.01,
+                                "price": 0.02,
+                                "promise": 0.47,
                                 "discount": 0.01,
-                                "complaint": 0.01,
+                                "complaint": 0.07,
                                 "life_safety": 0.01,
-                                "asks_for_person": 0.01
+                                "asks_for_person": 0.07
                             }
                         }
                     }
@@ -323,7 +328,7 @@
                 "provider": "anthropic",
                 "model": "claude-sonnet-5-5"
             },
-            "jev": "fake-jev"
+            "jev": "typesafe/jev-1.13-20260917"
         }
     }
 }

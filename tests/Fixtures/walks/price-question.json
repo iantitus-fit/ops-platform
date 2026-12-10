@@ -2,17 +2,16 @@
     "walk_path": "tests/price-question.md",
     "script_hash": "c30f907a37e1db68060e6805c4f00db536b84274c901ecd0d2ca033db0b86cc6",
     "variant": "as_built",
-    "fingerprint": null,
-    "recorded_at": "2026-11-27T01:41:37+00:00",
-    "source": "placeholder",
-    "note": "Placeholder recording made with the test suite's scripted model and classifier, not a live run. Ian's walks:record --export replaces it (10 D-17).",
+    "fingerprint": "5e09cbad7dfcdbc40f7cfe22bbb8b84673561e28a740f258ebe3136a54c40ecc",
+    "recorded_at": "2026-12-10T17:29:33+00:00",
+    "source": "live",
     "payload": {
         "version": 1,
         "turns": {
             "1": {
                 "agent": [
                     {
-                        "reply": "It's $89 for the diagnostic visit.",
+                        "reply": "Happy to help with your AC. What is the system doing: not cooling, won't turn on, making noise, leaking water, or something else?",
                         "label": "price",
                         "wants_person": false,
                         "service_slug": "ac-repair",
@@ -33,25 +32,25 @@
                     {
                         "customer_message": "How much does it cost to fix an AC?",
                         "result": {
-                            "model": "fake-jev",
+                            "model": "typesafe/jev-1.13-20260917",
                             "intent": "price_question",
-                            "intent_confidence": 0.96,
+                            "intent_confidence": 1,
                             "intent_probabilities": {
-                                "price_question": 0.96,
-                                "other": 0.006666666666666672,
-                                "scheduling": 0.006666666666666672,
-                                "intake": 0.006666666666666672,
-                                "faq": 0.006666666666666672,
-                                "complaint": 0.006666666666666672,
-                                "emergency": 0.006666666666666672
+                                "other": 0,
+                                "scheduling": 0,
+                                "intake": 0,
+                                "faq": 0,
+                                "price_question": 1,
+                                "complaint": 0,
+                                "emergency": 0
                             },
                             "yes_no": {
                                 "price": 0.01,
-                                "promise": 0.01,
+                                "promise": 0.02,
                                 "discount": 0.01,
-                                "complaint": 0.01,
+                                "complaint": 0.05,
                                 "life_safety": 0.01,
-                                "asks_for_person": 0.01
+                                "asks_for_person": 0.02
                             }
                         }
                     }
@@ -59,27 +58,27 @@
                 "words": [
                     {
                         "customer_message": "How much does it cost to fix an AC?",
-                        "draft_reply": "It's $89 for the diagnostic visit.",
+                        "draft_reply": "Happy to help with your AC. What is the system doing: not cooling, won't turn on, making noise, leaking water, or something else?",
                         "result": {
-                            "model": "fake-jev",
+                            "model": "typesafe/jev-1.13-20260917",
                             "intent": "price_question",
-                            "intent_confidence": 0.96,
+                            "intent_confidence": 1,
                             "intent_probabilities": {
-                                "price_question": 0.96,
-                                "other": 0.006666666666666672,
-                                "scheduling": 0.006666666666666672,
-                                "intake": 0.006666666666666672,
-                                "faq": 0.006666666666666672,
-                                "complaint": 0.006666666666666672,
-                                "emergency": 0.006666666666666672
+                                "other": 0,
+                                "scheduling": 0,
+                                "intake": 0,
+                                "faq": 0,
+                                "price_question": 1,
+                                "complaint": 0,
+                                "emergency": 0
                             },
                             "yes_no": {
-                                "price": 0.9,
-                                "promise": 0.01,
+                                "price": 0.03,
+                                "promise": 0.1,
                                 "discount": 0.01,
-                                "complaint": 0.01,
+                                "complaint": 0.03,
                                 "life_safety": 0.01,
-                                "asks_for_person": 0.01
+                                "asks_for_person": 0.02
                             }
                         }
                     }
@@ -91,7 +90,7 @@
                 "provider": "anthropic",
                 "model": "claude-sonnet-5-5"
             },
-            "jev": "fake-jev"
+            "jev": "typesafe/jev-1.13-20260917"
         }
     }
 }

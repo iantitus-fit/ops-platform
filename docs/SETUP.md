@@ -355,6 +355,23 @@ recording. These are the steps, in order.
    fixtures with them, and asserts D-14 against them. Phase 10 closes after that
    plan is executed, and not before.
 
+The example business's run was made on 2026-12-10. Ian's decision is D-28 in the
+Phase 10 context, and plan 10-12 wrote it with the refreshed fixtures in one
+commit. A later re-record follows the same rule: commit refreshed fixtures only
+with the change they were recorded under.
+
+The run had an order the steps above do not show. A walk stops at its first
+failed check, so under bars that hold a plain text early, the booking walks
+never reach their booking turns, and a wording recording measures nothing there.
+The run therefore recorded the calibration set and read `walks:report` first,
+put the candidate bars into `config/gate.php` by hand, recorded the walks and
+both wordings under those bars, ran the final `walks:report` with no `--bar`,
+and restored `config/gate.php` before the follow-up plan wrote the values
+test-first. Where Jev split one text between two intents, or read a true
+statement as a yes to one of its questions, the run reworded `rules/triage.md`
+and recorded every walk and the calibration set again under the new words, as
+D-28 records.
+
 Do not commit the exported fixtures, or the calibration set with its live
 scores, on their own. Under today's bars the plain walks may fail against a
 real recording, and CI would go red.

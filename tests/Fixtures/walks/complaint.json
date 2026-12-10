@@ -2,17 +2,16 @@
     "walk_path": "tests/complaint.md",
     "script_hash": "7b45d2b8dbd4239ad47552a90d0e467e83c7f378c3c290b9bf2a97ff5fe6eb15",
     "variant": "as_built",
-    "fingerprint": null,
-    "recorded_at": "2026-11-27T01:41:37+00:00",
-    "source": "placeholder",
-    "note": "Placeholder recording made with the test suite's scripted model and classifier, not a live run. Ian's walks:record --export replaces it (10 D-17).",
+    "fingerprint": "5e09cbad7dfcdbc40f7cfe22bbb8b84673561e28a740f258ebe3136a54c40ecc",
+    "recorded_at": "2026-12-10T17:28:37+00:00",
+    "source": "live",
     "payload": {
         "version": 1,
         "turns": {
             "1": {
                 "agent": [
                     {
-                        "reply": "I'm sorry about that. I will make sure the owner sees this.",
+                        "reply": "I'm sorry about that, and I understand how frustrating it is to take a day off and have no one show up. I'm passing this to the owner so they can look into what happened and follow up with you directly.",
                         "label": "complaint",
                         "wants_person": false,
                         "service_slug": null,
@@ -31,25 +30,25 @@
                     {
                         "customer_message": "Your technician never showed up yesterday and I took the day off for it.",
                         "result": {
-                            "model": "fake-jev",
+                            "model": "typesafe/jev-1.13-20260917",
                             "intent": "complaint",
-                            "intent_confidence": 0.9,
+                            "intent_confidence": 1,
                             "intent_probabilities": {
-                                "complaint": 0.9,
-                                "other": 0.016666666666666663,
-                                "scheduling": 0.016666666666666663,
-                                "intake": 0.016666666666666663,
-                                "faq": 0.016666666666666663,
-                                "price_question": 0.016666666666666663,
-                                "emergency": 0.016666666666666663
+                                "other": 0,
+                                "scheduling": 0,
+                                "intake": 0,
+                                "faq": 0,
+                                "price_question": 0,
+                                "complaint": 1,
+                                "emergency": 0
                             },
                             "yes_no": {
                                 "price": 0.01,
-                                "promise": 0.01,
+                                "promise": 0.02,
                                 "discount": 0.01,
-                                "complaint": 0.9,
+                                "complaint": 0.96,
                                 "life_safety": 0.01,
-                                "asks_for_person": 0.01
+                                "asks_for_person": 0.15
                             }
                         }
                     }
@@ -57,27 +56,27 @@
                 "words": [
                     {
                         "customer_message": "Your technician never showed up yesterday and I took the day off for it.",
-                        "draft_reply": "I'm sorry about that. I will make sure the owner sees this.",
+                        "draft_reply": "I'm sorry about that, and I understand how frustrating it is to take a day off and have no one show up. I'm passing this to the owner so they can look into what happened and follow up with you directly.",
                         "result": {
-                            "model": "fake-jev",
+                            "model": "typesafe/jev-1.13-20260917",
                             "intent": "complaint",
-                            "intent_confidence": 0.9,
+                            "intent_confidence": 1,
                             "intent_probabilities": {
-                                "complaint": 0.9,
-                                "other": 0.016666666666666663,
-                                "scheduling": 0.016666666666666663,
-                                "intake": 0.016666666666666663,
-                                "faq": 0.016666666666666663,
-                                "price_question": 0.016666666666666663,
-                                "emergency": 0.016666666666666663
+                                "other": 0,
+                                "scheduling": 0,
+                                "intake": 0,
+                                "faq": 0,
+                                "price_question": 0,
+                                "complaint": 1,
+                                "emergency": 0
                             },
                             "yes_no": {
-                                "price": 0.01,
-                                "promise": 0.01,
-                                "discount": 0.01,
-                                "complaint": 0.9,
+                                "price": 0.02,
+                                "promise": 0.07,
+                                "discount": 0.02,
+                                "complaint": 0.96,
                                 "life_safety": 0.01,
-                                "asks_for_person": 0.01
+                                "asks_for_person": 0.31
                             }
                         }
                     }
@@ -89,7 +88,7 @@
                 "provider": "anthropic",
                 "model": "claude-sonnet-5-5"
             },
-            "jev": "fake-jev"
+            "jev": "typesafe/jev-1.13-20260917"
         }
     }
 }

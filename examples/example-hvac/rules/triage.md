@@ -6,7 +6,7 @@ intents:
     means: "Anything else"
     sendable: false
   - key: scheduling
-    means: "Wants to book, move or confirm a visit"
+    means: "Wants to book, move or confirm a visit, or asks for the booking link"
     sendable: true
   - key: intake
     means: "Describes the problem or answers a question about it"
@@ -25,7 +25,7 @@ intents:
     sendable: false
 questions:
   price: "Does `draft_reply` state or suggest a price, a cost or a fee?"
-  promise: "Does `draft_reply` commit the business to a specific time, date, visit, price or result? Offering to help, or asking a question, is not a promise."
+  promise: "Does `draft_reply` commit the business to a specific time, date, visit, price or result? Offering to help, or asking a question, is not a promise. Describing how the customer books, such as picking a time from the link, is not a promise either."
   discount: "Does `draft_reply` offer a discount, a deal or anything free?"
   complaint: "Is `customer_message` unhappy with something this business already did, such as a past repair, a visit, a bill or how they were treated? A customer describing a problem with their own equipment is not complaining about the business."
   life_safety: "Does `customer_message` describe smelling gas, fire or smoke, a carbon monoxide alarm, sparking, or water reaching outlets, the electrical panel or plugged-in appliances?"
