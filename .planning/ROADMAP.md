@@ -384,7 +384,7 @@ Plans:
   3. When validation and every walk test pass, the candidate goes live as before.
   4. "Dana end to end" passes: a scripted customer texts in, answers the intake questions, picks a time and is booked, with the owner alerted, the card and records updated, and a reminder queued. It passes as a walk test and as a feature test.
 
-**Plans**: 11/12 plans executed (build), then Ian's live recording and decision (D-28, 2026-12-10), then 10-12, the follow-up approved-values plan (D-17 step 4); the phase closes only after 10-12
+**Plans**: 12/12 plans executed (build), then Ian's live recording and decision (D-28, 2026-12-10), then 10-12, the follow-up approved-values plan (D-17 step 4); the phase closes only after 10-12
 
 Plans:
 **Wave 1**
@@ -417,7 +417,7 @@ Plans:
 - [x] 10-10-PLAN.md — Browser test for the walk lines (desktop and 375 px, contrast exempt for Phase 11), Ian's step in docs/SETUP.md, the STATE.md closing condition checked (recorded at plan time), map sentences, D-22 to D-26 verified (WALK-01, WALK-02, D-17)
 
 **Wave 10** *(blocked on Wave 9 completion and Ian's D-28 decision)*
-- [ ] 10-12-PLAN.md — D-28 written test-first: the approved bars, the two triage rewords and Ian's live recording committed together; D-14 and D-19 proven by replay in CI; ledger closed (WALK-02, WALK-03, D-17 step 4, D-28)
+- [x] 10-12-PLAN.md — D-28 written test-first: the approved bars, the two triage rewords and Ian's live recording committed together; D-14 and D-19 proven by replay in CI; ledger closed (WALK-02, WALK-03, D-17 step 4, D-28)
 
 **UI hint**: yes
 
@@ -493,7 +493,7 @@ Phases execute in numeric order: 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 �
 | 7. The Spine and Leads | 9/9 | Complete    | 2026-11-01 |
 | 8. Schedule and Booking | 26/26 | Complete    | 2026-11-12 |
 | 9. Owner Intelligence | 6/6 | Complete    | 2026-11-18 |
-| 10. Walk Tests and the Gate | 11/11 | In Progress | - |
+| 10. Walk Tests and the Gate | 12/12 | In Progress | - |
 | 11. Phone Design Pass | 0/TBD | Not started | - |
 | 12. Tour Deploy | 0/TBD | Not started | - |
 
