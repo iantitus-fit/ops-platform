@@ -61,6 +61,9 @@ Task IDs are filled by the planner; each row below is a requirement or decision 
 | 10-05 | 10-05 | 4 | Strings | — | no `!` or em dash in any gate-produced string | unit | `php artisan test --compact tests/Unit/Icm/WalkWordsTest.php` | ✅ | ✅ green |
 | every plan | every | 1-10 | Map | — | cards citing changed files updated in the same commit | command | `python3 ~/Projects/cartographer/tools/check_map.py ~/Projects/ops-platform --extra-root examples/example-hvac` | ✅ | ✅ green |
 | 10-12-01 | 10-12 | 10 | D-28 | T-10-42, T-10-43, T-10-44 | the approved bars, the two triage rewords and Ian's live recording land together; D-14 (45 of 45, 20 of 20) and D-19 hold by replay | feature | `php artisan test --compact tests/Feature/Walks tests/Unit/SendRule/TriageReadingTest.php tests/Feature/FrontDesk/GateTest.php tests/Feature/FrontDesk/HeldCodeAnswerTest.php tests/Feature/FrontDesk/AnsweredDraftTest.php tests/Feature/FrontDesk/HoldingReplyTest.php tests/Feature/Icm/TriageValidationTest.php` | ✅ | ✅ green |
+| WR-01 (review) | 10-03, 10-04, 10-06 | — | WALK-02 | T-10-19, T-10-24 | a front desk crash inside a walk step (the `front_desk_failed` alert `ProcessInbound` makes) ends a replay as Errored, so the gate refuses with the previous version live; `walks:record` stores nothing for that walk; that alert never counts as owner alerted | feature | `php artisan test --compact tests/Feature/Icm/WalkGateTest.php tests/Feature/Walks/WalkStepsTest.php tests/Feature/Walks/WalksRecordCommandTest.php` | ✅ extend | ✅ green |
+| WR-03 (review) | 10-03 | — | Isolation | T-10-10 | `ScratchWorld::close()` runs every restore when one throws and rethrows the first failure; a close that fails while `open()` backs out keeps the opening's own exception | feature | `php artisan test --compact tests/Feature/Walks/ScratchWorldTest.php` | ✅ extend | ✅ green |
+| WR-04 (review) | 10-02 | — | WALK-01 | T-10-04 | a wait of more days, hours or minutes than an integer holds is refused with the plain "wait must be 14 days or less" line instead of a TypeError out of validation | feature | `php artisan test --compact tests/Feature/Icm/WalkFileTest.php` | ✅ extend | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -85,8 +88,8 @@ No new framework install.
 | Behavior | Requirement | Why Manual | Test Instructions |
 |----------|-------------|------------|-------------------|
 | Ian's live recording and the bar / Booking wording decision | D-17 | Calls the live model and Jev; executors never run it | After execution: `walks:record` (and the calibration run) per client, read the two-sided report, approve bars and wording together; the follow-up plan writes them. Done: Ian ran it 2026-12-10 (D-28); plan 10-12 committed it |
-| Keyboard-only and screen reader walk of the Business Folder page with walk lines | Accessibility | Automated checks catch only part of WCAG (CLAUDE.md) | UAT: VoiceOver over a rejected sync with a failed walk line and an unrecorded line |
-| Sync Now finishes with the shipped example walk set inside the request | UI-SPEC loading backstop | Timing on real hardware | UAT: press Sync Now on the example folder after recording, note the time |
+| Keyboard-only and screen reader walk of the Business Folder page with walk lines | Accessibility | Automated checks catch only part of WCAG (CLAUDE.md) | UAT: VoiceOver over a rejected sync with a failed walk line and an unrecorded line. Done: Ian, UAT 2026-12-14 (10-UAT.md test 1), keyboard-only and VoiceOver passed |
+| Sync Now finishes with the shipped example walk set inside the request | UI-SPEC loading backstop | Timing on real hardware | UAT: press Sync Now on the example folder after recording, note the time. Done: Ian, UAT 2026-12-14 (10-UAT.md test 2), about 5 seconds with the nine shipped walks, no timeout, ended Live |
 
 ---
 
@@ -100,6 +103,8 @@ No new framework install.
 - [x] `nyquist_compliant: true` set in frontmatter
 
 **Approval:** validated 2026-12-10 (validate-phase audit after plan 10-12; full suite 3726 passed, check_map.py RESULT: PASS)
+
+Re-validated 2026-12-14 by /gsd-validate-phase 10 after the code review fixes (WR-01 fb9b95a, WR-03 d8c741c, WR-04 27d86b9): each fix has its own row above, all in existing test files (WR-01's reader case is in `tests/Feature/Walks/WalkStepsTest.php`, which the 10-12-01 row's `tests/Feature/Walks` already runs). WR-02 and IN-01 to IN-04 are deferred by Ian (10-REVIEW-DISPOSITION.md) with no code change, so they add no row. Every mapped test file is green: 674 tests, 3277 assertions across 27 files, `tests/Unit/ArchitectureTest.php` and `tests/Unit/AppointmentWritesTest.php` included; the browser test 11 passed; check_map.py RESULT: PASS; full suite 3735 passed, 28062 assertions on SQLite. Both UAT rows under Manual-Only passed at UAT on 2026-12-14 (10-UAT.md, 5 of 5). No gaps, so no new test file.
 
 ## Validation Audit 2026-12-11
 
