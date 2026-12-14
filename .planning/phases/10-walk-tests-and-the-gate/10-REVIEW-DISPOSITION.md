@@ -5,37 +5,37 @@ titles: json
 findings:
   - id: WR-01
     severity: warning
-    disposition: open
+    disposition: fixed
     title: "A front desk crash inside a walk is swallowed, so a walk can pass or record on a partial run"
   - id: WR-02
     severity: warning
-    disposition: open
+    disposition: deferred
     title: "Recording turns are keyed by script position, but the script hash ignores everything except customer texts"
   - id: WR-03
     severity: warning
-    disposition: open
+    disposition: fixed
     title: "`ScratchWorld::close()` is not exception-safe, so one failing restore leaves the app on the scratch connection"
   - id: WR-04
     severity: warning
-    disposition: open
+    disposition: fixed
     title: "An absurdly large `wait` crashes the sync with a TypeError instead of a plain refusal"
   - id: IN-01
     severity: info
-    disposition: open
+    disposition: deferred
     title: "Stale plan references in docblocks"
   - id: IN-02
     severity: info
-    disposition: open
+    disposition: deferred
     title: "`WalkGate::run()` takes a `$live` argument it never uses"
   - id: IN-03
     severity: info
-    disposition: open
+    disposition: deferred
     title: "`candidateForWalks()` repeats the load, validate, room-drop and compile steps of `sync()`"
   - id: IN-04
     severity: info
-    disposition: open
+    disposition: deferred
     title: "`CaptureDispatchInbound` copies the parent's guard and claim"
-open: 8
+open: 0
 total: 8
 recorded: 2026-12-11T00:11:49.273Z
 ---
@@ -44,14 +44,14 @@ recorded: 2026-12-11T00:11:49.273Z
 
 | Finding | Severity | Disposition | Source |
 |---------|----------|-------------|--------|
-| WR-01 | warning | open | - |
-| WR-02 | warning | open | - |
-| WR-03 | warning | open | - |
-| WR-04 | warning | open | - |
-| IN-01 | info | open | - |
-| IN-02 | info | open | - |
-| IN-03 | info | open | - |
-| IN-04 | info | open | - |
+| WR-01 | warning | fixed | fb9b95a |
+| WR-02 | warning | deferred | Ian 2026-12-14: fails safe; either fix invalidates the 2026-12-10 recordings; take it with the next re-record (Booking wording pass or a reschedule walk) |
+| WR-03 | warning | fixed | d8c741c |
+| WR-04 | warning | fixed | 27d86b9 |
+| IN-01 | info | deferred | Ian 2026-12-14: minor cleanup, next time the file is touched |
+| IN-02 | info | deferred | Ian 2026-12-14: minor cleanup, next time the file is touched |
+| IN-03 | info | deferred | Ian 2026-12-14: minor cleanup, next time the file is touched |
+| IN-04 | info | deferred | Ian 2026-12-14: minor cleanup, next time the file is touched |
 
 Dispositions: `open` (recorded, not yet triaged), `fixed`, `skipped`, `deferred`.
 Set `deferred` by hand and put the reason in the Source cell; both are preserved. A `|` in the reason is kept as prose and escaped on the next run.

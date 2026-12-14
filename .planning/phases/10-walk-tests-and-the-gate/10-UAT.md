@@ -26,7 +26,7 @@ expected: Filament's loading state shows, no request timeout, the page ends on L
 result: pass
 notes: |
   Ian, 2026-12-14. Sync Now on the example folder with the nine shipped walks and Ian's 2026-12-10 recording took about 5 seconds, no timeout, and ended Live as v4 (38 files) at 2026-12-14 12:19 Central.
-  Ian did not separately remark on the loading state.
+  Ian confirmed 2026-12-14: the Sync Now button showed Filament's spinning loading state for the whole sync.
 
 ### 3. WINDOWS 103: phone walk of the Business Folder page with walk lines showing
 expected: No sideways scroll on a real phone; looks-only findings go to .planning/todos/pending/2026-10-17-phone-design-pass.md
