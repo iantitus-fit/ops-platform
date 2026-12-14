@@ -5,11 +5,11 @@ titles: json
 findings:
   - id: WR-05
     severity: warning
-    disposition: open
+    disposition: deferred
     title: "Each restore closure is still all-or-nothing inside, and the new test hides it"
   - id: WR-06
     severity: warning
-    disposition: open
+    disposition: deferred
     title: "`replay()` and `record()` let a failing `close()` mask the real outcome"
   - id: WR-01
     severity: warning
@@ -43,7 +43,7 @@ findings:
     severity: info
     disposition: deferred
     title: "`CaptureDispatchInbound` copies the parent's guard and claim"
-open: 2
+open: 0
 total: 10
 recorded: 2026-12-14T20:51:06.011Z
 ---
@@ -52,8 +52,8 @@ recorded: 2026-12-14T20:51:06.011Z
 
 | Finding | Severity | Disposition | Source |
 |---------|----------|-------------|--------|
-| WR-05 | warning | open | - |
-| WR-06 | warning | open | - |
+| WR-05 | warning | deferred | Ian 2026-12-14: fires only when a ScratchWorld restore itself throws; cannot let a bad change go live; matters in long-lived processes (queue worker), so fix before the Phase 12 first deploy |
+| WR-06 | warning | deferred | Ian 2026-12-14: fires only when a ScratchWorld restore itself throws; cannot let a bad change go live; matters in long-lived processes (queue worker), so fix before the Phase 12 first deploy |
 | WR-01 | warning | fixed | fb9b95a (not in the current review) |
 | WR-02 | warning | deferred | Ian 2026-12-14: fails safe; either fix invalidates the 2026-12-10 recordings; take it with the next re-record (Booking wording pass or a reschedule walk) (not in the current review) |
 | WR-03 | warning | fixed | d8c741c (not in the current review) |
