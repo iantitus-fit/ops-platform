@@ -1,10 +1,10 @@
 ---
 schema_version: 1
-open_count: 55
+open_count: 44
 waived_count: 1
-fixed_count: 49
+fixed_count: 60
 total_count: 105
-last_updated: 2026-12-10T23:43:45.655Z
+last_updated: 2026-12-14T19:42:10.163Z
 ---
 
 # Broken Windows Ledger
@@ -103,22 +103,22 @@ last_updated: 2026-12-10T23:43:45.655Z
 | 86 | 09 | unrun-verify | tests/Feature/OwnerIntelligence/RedrawTest.php |  | 09-05: after Ian pushes the phase branch, the CI pgsql leg is green for RedrawTest and the Booking folder (after-commit dispatch inside the booking lock, research Pitfall 5) | fixed | CI run 44374318071 at 0df383a, both legs green | 2026-11-17T02:23:04.737Z | 2026-11-18T20:55:02.625Z |
 | 87 | 09 | unrun-verify | routes/console.php |  | CI pgsql leg green for the whole suite after Ian pushes the phase branch (09-06 human-check) | fixed | CI run 44374318071 at 0df383a, both legs green | 2026-11-17T16:28:12.514Z | 2026-11-18T20:55:02.754Z |
 | 88 | 09 | unrun-verify | routes/console.php |  | At first deploy (Phase 12) cron runs php artisan schedule:run every minute and records/today.md title names the new day after 00:10 business time (09-06 human-check) | open |  | 2026-11-17T16:28:12.631Z |  |
-| 89 | 10 | unrun-verify | tests/Feature/FrontDesk/ReplyCapTest.php |  | Plan 10-01 human-check (after Ian pushes the phase branch, the CI pgsql leg is green for ReplyCapTest: orWhereNotIn with enum bindings on Postgres) not run by the executor; left for after the push | open |  | 2026-11-22T18:37:08.132Z |  |
-| 90 | 10 | unrun-verify | tests/Feature/Walks/ScratchWorldTest.php |  | Plan 10-03 human-check (after Ian pushes the phase branch, the CI pgsql leg is green for tests/Feature/Walks: the live connection is Postgres, the walk's is in-memory SQLite, so the default-connection swap is exercised across two engines) not run by the executor; left for after the push | open |  | 2026-11-22T18:59:58.481Z |  |
+| 89 | 10 | unrun-verify | tests/Feature/FrontDesk/ReplyCapTest.php |  | Plan 10-01 human-check (after Ian pushes the phase branch, the CI pgsql leg is green for ReplyCapTest: orWhereNotIn with enum bindings on Postgres) not run by the executor; left for after the push | fixed |  | 2026-11-22T18:37:08.132Z | 2026-12-14T19:42:09.242Z |
+| 90 | 10 | unrun-verify | tests/Feature/Walks/ScratchWorldTest.php |  | Plan 10-03 human-check (after Ian pushes the phase branch, the CI pgsql leg is green for tests/Feature/Walks: the live connection is Postgres, the walk's is in-memory SQLite, so the default-connection swap is exercised across two engines) not run by the executor; left for after the push | fixed |  | 2026-11-22T18:59:58.481Z | 2026-12-14T19:42:09.342Z |
 | 91 | 10 | stub | app/Icm/Walks/WalkRunner.php | 68 | WalkRunner plays a books step as a no-op until plan 10-04 adds the booking step and the checks; WalkResult's failure, turns and fingerprint stay empty until 10-04 fills them (plan 10-03, intended) | fixed |  | 2026-11-22T19:00:18.977Z | 2026-11-23T16:54:24.303Z |
-| 92 | 10 | unrun-verify | database/migrations/2026_11_21_000001_create_walk_recordings_table.php |  | CI pgsql leg for WalkGateTest and the walk_recordings migration is not run locally; check after Ian pushes the branch (10-05 hand check) | open |  | 2026-11-23T23:22:52.911Z |  |
-| 93 | 10 | unrun-verify | app/Console/Commands/WalksRecord.php |  | walks:record has never run against the live model and Jev; every test uses the suite's fakes, so Ian's first live recording (and a live --variant and --export run) is the check of the real providers (10-06 hand check) | open |  | 2026-11-26T19:58:07.587Z |  |
-| 94 | 10 | unrun-verify | resources/views/filament/pages/business-folder.blade.php |  | Keyboard-only and VoiceOver walk of the Business Folder page over a rejected sync with a failed walk line and an unrecorded line (10-11 hand check, UI-SPEC accessibility backstop) not run by the executor; left for end-of-phase UAT | open |  | 2026-11-26T20:10:01.553Z |  |
-| 95 | 10 | unrun-verify | tests/Feature/Walks/DanaEndToEndTest.php |  | Plan 10-07 human-check: after Ian pushes the phase branch, the CI pgsql leg is green for DanaEndToEndTest and the full suite (the walk world is in-memory SQLite while the live connection is Postgres; the folder-copy strip in tests/Pest.php touches every Feature test) | open |  | 2026-11-26T23:30:27.748Z |  |
+| 92 | 10 | unrun-verify | database/migrations/2026_11_21_000001_create_walk_recordings_table.php |  | CI pgsql leg for WalkGateTest and the walk_recordings migration is not run locally; check after Ian pushes the branch (10-05 hand check) | fixed |  | 2026-11-23T23:22:52.911Z | 2026-12-14T19:42:09.442Z |
+| 93 | 10 | unrun-verify | app/Console/Commands/WalksRecord.php |  | walks:record has never run against the live model and Jev; every test uses the suite's fakes, so Ian's first live recording (and a live --variant and --export run) is the check of the real providers (10-06 hand check) | fixed |  | 2026-11-26T19:58:07.587Z | 2026-12-14T19:42:09.532Z |
+| 94 | 10 | unrun-verify | resources/views/filament/pages/business-folder.blade.php |  | Keyboard-only and VoiceOver walk of the Business Folder page over a rejected sync with a failed walk line and an unrecorded line (10-11 hand check, UI-SPEC accessibility backstop) not run by the executor; left for end-of-phase UAT | fixed |  | 2026-11-26T20:10:01.553Z | 2026-12-14T19:42:09.624Z |
+| 95 | 10 | unrun-verify | tests/Feature/Walks/DanaEndToEndTest.php |  | Plan 10-07 human-check: after Ian pushes the phase branch, the CI pgsql leg is green for DanaEndToEndTest and the full suite (the walk world is in-memory SQLite while the live connection is Postgres; the folder-copy strip in tests/Pest.php touches every Feature test) | fixed |  | 2026-11-26T23:30:27.748Z | 2026-12-14T19:42:09.716Z |
 | 96 | 10 | stub | tests/Fixtures/walks/dana.json |  | Dana's committed recording is a placeholder made with the suite's scripted model and classifier (source placeholder, fingerprint null); intended, replaced by Ian's walks:record --export live run (10-07, 10 D-17) | fixed |  | 2026-11-26T23:30:27.849Z | 2026-12-10T23:43:45.281Z |
-| 97 | 10 | unrun-verify | tests/Feature/Walks/ExampleWalksTest.php |  | CI pgsql leg for ExampleWalksTest and the full suite after Ian pushes the branch; Postgres is not available here (10-08) | open |  | 2026-11-27T01:59:59.387Z |  |
+| 97 | 10 | unrun-verify | tests/Feature/Walks/ExampleWalksTest.php |  | CI pgsql leg for ExampleWalksTest and the full suite after Ian pushes the branch; Postgres is not available here (10-08) | fixed |  | 2026-11-27T01:59:59.387Z | 2026-12-14T19:42:09.803Z |
 | 98 | 10 | stub | tests/Fixtures/walks |  | The eight example walk fixtures (plain-first-texts, booked-time-question, link-again, price-question, discount-question, promise-question, complaint, asks-for-person) are placeholders made with the suite's scripted model and classifier (source placeholder, fingerprint null); intended, replaced by Ian's walks:record --export live run (10-08, 10 D-17) | fixed |  | 2026-11-27T01:59:59.477Z | 2026-12-10T23:43:45.372Z |
 | 99 | 10 | stub | tests/Fixtures/calibration/calibration-set.json |  | Eight calibration items hold placeholder scores (three plain intake answers and the five risky texts), not measurements; Ian's walks:record --calibration run replaces them (D-17 step 2) | fixed |  | 2026-11-27T15:05:34.310Z | 2026-12-10T23:43:45.468Z |
 | 100 | 10 | unrun-verify | app/Console/Commands/WalksRecord.php |  | walks:record --calibration has not been run against the live Jev; it is Ian's own run (D-17 step 2) and a GSD run never makes it | fixed |  | 2026-11-27T15:05:34.397Z | 2026-12-10T23:43:45.564Z |
-| 101 | 10 | unrun-verify | resources/views/filament/pages/business-folder.blade.php |  | Keyboard-only and VoiceOver walk of the Business Folder page over a rejected sync with a failed walk line and an unrecorded line, at end-of-phase UAT (10-10; automated axe checks catch only part of WCAG) | open |  | 2026-11-27T19:37:59.382Z |  |
-| 102 | 10 | unrun-verify | app/Icm/FolderSync.php |  | Sync Now on the example folder after Ian's recording: time the gate with the shipped walk set and confirm the page shows Filament's loading state and no timeout, at UAT (10-10) | open |  | 2026-11-27T19:37:59.480Z |  |
-| 103 | 10 | unrun-verify | resources/views/filament/pages/business-folder.blade.php |  | Phone walk of the Business Folder page with walk lines: no sideways scroll on a real phone; looks-only findings go to .planning/todos/pending/2026-10-17-phone-design-pass.md (10-10) | open |  | 2026-11-27T19:37:59.571Z |  |
-| 104 | 10 | unrun-verify | tests/Feature/Filament/BusinessFolderWalkLinesBrowserTest.php |  | After Ian pushes the phase branch, both CI legs (sqlite and pgsql) green with the browser tests included; Postgres is not available here (10-10) | open |  | 2026-11-27T19:37:59.662Z |  |
+| 101 | 10 | unrun-verify | resources/views/filament/pages/business-folder.blade.php |  | Keyboard-only and VoiceOver walk of the Business Folder page over a rejected sync with a failed walk line and an unrecorded line, at end-of-phase UAT (10-10; automated axe checks catch only part of WCAG) | fixed |  | 2026-11-27T19:37:59.382Z | 2026-12-14T19:42:09.891Z |
+| 102 | 10 | unrun-verify | app/Icm/FolderSync.php |  | Sync Now on the example folder after Ian's recording: time the gate with the shipped walk set and confirm the page shows Filament's loading state and no timeout, at UAT (10-10) | fixed |  | 2026-11-27T19:37:59.480Z | 2026-12-14T19:42:09.983Z |
+| 103 | 10 | unrun-verify | resources/views/filament/pages/business-folder.blade.php |  | Phone walk of the Business Folder page with walk lines: no sideways scroll on a real phone; looks-only findings go to .planning/todos/pending/2026-10-17-phone-design-pass.md (10-10) | fixed |  | 2026-11-27T19:37:59.571Z | 2026-12-14T19:42:10.073Z |
+| 104 | 10 | unrun-verify | tests/Feature/Filament/BusinessFolderWalkLinesBrowserTest.php |  | After Ian pushes the phase branch, both CI legs (sqlite and pgsql) green with the browser tests included; Postgres is not available here (10-10) | fixed |  | 2026-11-27T19:37:59.662Z | 2026-12-14T19:42:10.163Z |
 | 105 | 10 | unrun-verify | docs/SETUP.md |  | Section 14's recording and decision commands are written from the source of walks:record and walks:report and have not been run against the live model and Jev; the run is Ian's own (D-17, 10-10) | fixed |  | 2026-11-27T19:37:59.751Z | 2026-12-10T23:43:45.655Z |
 
 ````json
@@ -1274,10 +1274,10 @@ last_updated: 2026-12-10T23:43:45.655Z
     "file": "tests/Feature/FrontDesk/ReplyCapTest.php",
     "line": null,
     "description": "Plan 10-01 human-check (after Ian pushes the phase branch, the CI pgsql leg is green for ReplyCapTest: orWhereNotIn with enum bindings on Postgres) not run by the executor; left for after the push",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-11-22T18:37:08.132Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-14T19:42:09.242Z",
     "milestone": "v2.0"
   },
   {
@@ -1287,10 +1287,10 @@ last_updated: 2026-12-10T23:43:45.655Z
     "file": "tests/Feature/Walks/ScratchWorldTest.php",
     "line": null,
     "description": "Plan 10-03 human-check (after Ian pushes the phase branch, the CI pgsql leg is green for tests/Feature/Walks: the live connection is Postgres, the walk's is in-memory SQLite, so the default-connection swap is exercised across two engines) not run by the executor; left for after the push",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-11-22T18:59:58.481Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-14T19:42:09.342Z",
     "milestone": "v2.0"
   },
   {
@@ -1313,10 +1313,10 @@ last_updated: 2026-12-10T23:43:45.655Z
     "file": "database/migrations/2026_11_21_000001_create_walk_recordings_table.php",
     "line": null,
     "description": "CI pgsql leg for WalkGateTest and the walk_recordings migration is not run locally; check after Ian pushes the branch (10-05 hand check)",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-11-23T23:22:52.911Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-14T19:42:09.442Z",
     "milestone": "v2.0"
   },
   {
@@ -1326,10 +1326,10 @@ last_updated: 2026-12-10T23:43:45.655Z
     "file": "app/Console/Commands/WalksRecord.php",
     "line": null,
     "description": "walks:record has never run against the live model and Jev; every test uses the suite's fakes, so Ian's first live recording (and a live --variant and --export run) is the check of the real providers (10-06 hand check)",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-11-26T19:58:07.587Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-14T19:42:09.532Z",
     "milestone": "v2.0"
   },
   {
@@ -1339,10 +1339,10 @@ last_updated: 2026-12-10T23:43:45.655Z
     "file": "resources/views/filament/pages/business-folder.blade.php",
     "line": null,
     "description": "Keyboard-only and VoiceOver walk of the Business Folder page over a rejected sync with a failed walk line and an unrecorded line (10-11 hand check, UI-SPEC accessibility backstop) not run by the executor; left for end-of-phase UAT",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-11-26T20:10:01.553Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-14T19:42:09.624Z",
     "milestone": "v2.0"
   },
   {
@@ -1352,10 +1352,10 @@ last_updated: 2026-12-10T23:43:45.655Z
     "file": "tests/Feature/Walks/DanaEndToEndTest.php",
     "line": null,
     "description": "Plan 10-07 human-check: after Ian pushes the phase branch, the CI pgsql leg is green for DanaEndToEndTest and the full suite (the walk world is in-memory SQLite while the live connection is Postgres; the folder-copy strip in tests/Pest.php touches every Feature test)",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-11-26T23:30:27.748Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-14T19:42:09.716Z",
     "milestone": "v2.0"
   },
   {
@@ -1378,10 +1378,10 @@ last_updated: 2026-12-10T23:43:45.655Z
     "file": "tests/Feature/Walks/ExampleWalksTest.php",
     "line": null,
     "description": "CI pgsql leg for ExampleWalksTest and the full suite after Ian pushes the branch; Postgres is not available here (10-08)",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-11-27T01:59:59.387Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-14T19:42:09.803Z",
     "milestone": "v2.0"
   },
   {
@@ -1430,10 +1430,10 @@ last_updated: 2026-12-10T23:43:45.655Z
     "file": "resources/views/filament/pages/business-folder.blade.php",
     "line": null,
     "description": "Keyboard-only and VoiceOver walk of the Business Folder page over a rejected sync with a failed walk line and an unrecorded line, at end-of-phase UAT (10-10; automated axe checks catch only part of WCAG)",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-11-27T19:37:59.382Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-14T19:42:09.891Z",
     "milestone": "v2.0"
   },
   {
@@ -1443,10 +1443,10 @@ last_updated: 2026-12-10T23:43:45.655Z
     "file": "app/Icm/FolderSync.php",
     "line": null,
     "description": "Sync Now on the example folder after Ian's recording: time the gate with the shipped walk set and confirm the page shows Filament's loading state and no timeout, at UAT (10-10)",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-11-27T19:37:59.480Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-14T19:42:09.983Z",
     "milestone": "v2.0"
   },
   {
@@ -1456,10 +1456,10 @@ last_updated: 2026-12-10T23:43:45.655Z
     "file": "resources/views/filament/pages/business-folder.blade.php",
     "line": null,
     "description": "Phone walk of the Business Folder page with walk lines: no sideways scroll on a real phone; looks-only findings go to .planning/todos/pending/2026-10-17-phone-design-pass.md (10-10)",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-11-27T19:37:59.571Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-14T19:42:10.073Z",
     "milestone": "v2.0"
   },
   {
@@ -1469,10 +1469,10 @@ last_updated: 2026-12-10T23:43:45.655Z
     "file": "tests/Feature/Filament/BusinessFolderWalkLinesBrowserTest.php",
     "line": null,
     "description": "After Ian pushes the phase branch, both CI legs (sqlite and pgsql) green with the browser tests included; Postgres is not available here (10-10)",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-11-27T19:37:59.662Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-14T19:42:10.163Z",
     "milestone": "v2.0"
   },
   {

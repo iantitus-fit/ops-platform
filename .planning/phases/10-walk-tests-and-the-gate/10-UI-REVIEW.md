@@ -29,6 +29,7 @@
 
 1. **Contrast (Color).** `resources/views/filament/pages/business-folder.blade.php:81` renders each refusal line with `style="color: #dc2626;"` (also :41, :54). Red on the dark section background is below 4.5:1 and the panel keeps dark mode on; the new walk lines render through this `<p>`. Already recorded as a Phase 11 must-fix (`.planning/todos/pending/2026-10-17-phone-design-pass.md` line 55, ROADMAP). Known and deferred; the browser test runs axe with contrast exempt for this reason (10-10, T-10-41 accept).
 2. **Owner line for a stopped walk (Copywriting).** `app/Icm/Walks/WalkGateResult.php:76` reads "tests/x.md: this walk stopped with an error before it finished. v3 stays live." The UI-SPEC does not specify this line, and unlike the unrecorded and needs-a-new-recording lines it says nothing about whose step is next. Suggested fix: a closing clause in the contract's style naming the next step.
+   **Ruling (Ian, 2026-12-14, Phase 10 UAT test 5):** the line stays as written. No code change.
 
 ### Looks-only (to `.planning/todos/pending/2026-10-17-phone-design-pass.md`, not fixed this phase)
 

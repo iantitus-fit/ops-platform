@@ -56,6 +56,9 @@ Ian's phone walk in Phase 02.1 UAT test 1 (2026-10-17): the screens work but the
 - A rejected sync says "v3 stays live" three times (notification title, each walk line, the changelog closing line). Ruling 6 keeps all three on purpose; a candidate for trimming in the wording pass.
 - The Business Folder page's raw inline `style=` attributes (flex gaps, link underline) carry over unchanged to the walk lines.
 
+**From Phase 10 UAT (2026-12-14):**
+- On a phone, three long paths in the Business Folder page's Files section (`rooms/google_business_profile/CONTEXT.md`, `rooms/google_business_profile/categories.md`, `rooms/schedule_and_booking/CONTEXT.md`) run past the card's right edge. The page does not scroll sideways.
+
 **Not a look item (2026-11-21):** the inline `#dc2626` on refusal, warning and error lines fails WCAG 2.2 AA contrast in dark mode; a Phase 11 must-fix, recorded in `.planning/ROADMAP.md`, Phase 11 planning notes.
 
 ## Solution
