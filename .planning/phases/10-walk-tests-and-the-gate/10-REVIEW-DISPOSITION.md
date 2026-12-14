@@ -3,6 +3,14 @@ phase: 10
 review: 10-REVIEW.md
 titles: json
 findings:
+  - id: WR-05
+    severity: warning
+    disposition: open
+    title: "Each restore closure is still all-or-nothing inside, and the new test hides it"
+  - id: WR-06
+    severity: warning
+    disposition: open
+    title: "`replay()` and `record()` let a failing `close()` mask the real outcome"
   - id: WR-01
     severity: warning
     disposition: fixed
@@ -35,23 +43,25 @@ findings:
     severity: info
     disposition: deferred
     title: "`CaptureDispatchInbound` copies the parent's guard and claim"
-open: 0
-total: 8
-recorded: 2026-12-11T00:11:49.273Z
+open: 2
+total: 10
+recorded: 2026-12-14T20:51:06.011Z
 ---
 
 # Phase 10: Code Review Disposition
 
 | Finding | Severity | Disposition | Source |
 |---------|----------|-------------|--------|
-| WR-01 | warning | fixed | fb9b95a |
-| WR-02 | warning | deferred | Ian 2026-12-14: fails safe; either fix invalidates the 2026-12-10 recordings; take it with the next re-record (Booking wording pass or a reschedule walk) |
-| WR-03 | warning | fixed | d8c741c |
-| WR-04 | warning | fixed | 27d86b9 |
-| IN-01 | info | deferred | Ian 2026-12-14: minor cleanup, next time the file is touched |
-| IN-02 | info | deferred | Ian 2026-12-14: minor cleanup, next time the file is touched |
-| IN-03 | info | deferred | Ian 2026-12-14: minor cleanup, next time the file is touched |
-| IN-04 | info | deferred | Ian 2026-12-14: minor cleanup, next time the file is touched |
+| WR-05 | warning | open | - |
+| WR-06 | warning | open | - |
+| WR-01 | warning | fixed | fb9b95a (not in the current review) |
+| WR-02 | warning | deferred | Ian 2026-12-14: fails safe; either fix invalidates the 2026-12-10 recordings; take it with the next re-record (Booking wording pass or a reschedule walk) (not in the current review) |
+| WR-03 | warning | fixed | d8c741c (not in the current review) |
+| WR-04 | warning | fixed | 27d86b9 (not in the current review) |
+| IN-01 | info | deferred | Ian 2026-12-14: minor cleanup, next time the file is touched (not in the current review) |
+| IN-02 | info | deferred | Ian 2026-12-14: minor cleanup, next time the file is touched (not in the current review) |
+| IN-03 | info | deferred | Ian 2026-12-14: minor cleanup, next time the file is touched (not in the current review) |
+| IN-04 | info | deferred | Ian 2026-12-14: minor cleanup, next time the file is touched (not in the current review) |
 
 Dispositions: `open` (recorded, not yet triaged), `fixed`, `skipped`, `deferred`.
 Set `deferred` by hand and put the reason in the Source cell; both are preserved. A `|` in the reason is kept as prose and escaped on the next run.
