@@ -10,6 +10,11 @@ namespace App\Icm\Walks;
 readonly class WalkStep
 {
     /**
+     * The longest digit string that casts to an integer without overflow (PHP_INT_MAX has 19 digits).
+     */
+    private const MAX_SAFE_DIGITS = 18;
+
+    /**
      * @param  list<WalkCheck>  $checks
      */
     public function __construct(
@@ -23,7 +28,8 @@ readonly class WalkStep
 
     /**
      * A wait as written ("20 minutes", "2 hours", "1 day") in minutes, or null when it is not a whole number of
-     * minutes, hours or days.
+     * minutes, hours or days. A wait too long to count in an integer comes back as PHP_INT_MAX, so the walk file
+     * check refuses it with the same over-the-limit line as any other wait that is too long.
      */
     public static function waitMinutes(string $text): ?int
     {
@@ -31,10 +37,17 @@ readonly class WalkStep
             return null;
         }
 
-        return (int) $matches[1] * match (strtolower($matches[2])) {
+        $digits = ltrim($matches[1], '0');
+        $minutesPerUnit = match (strtolower($matches[2])) {
             'minute' => 1,
             'hour' => 60,
             default => 1440,
         };
+
+        if (strlen($digits) > self::MAX_SAFE_DIGITS || (int) $digits > intdiv(PHP_INT_MAX, $minutesPerUnit)) {
+            return PHP_INT_MAX;
+        }
+
+        return (int) $digits * $minutesPerUnit;
     }
 }
