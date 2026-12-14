@@ -33,6 +33,8 @@ v2.0 Model Home: Phase 8 Schedule and Booking completed 2026-11-12 (26 plans: 08
 
 v2.0 Model Home: Phase 9 Owner Intelligence completed 2026-11-18 (6 plans; verification 4/4; UAT 1 passed, 1 deferred; CI green on both databases, run 44374318071 at 0df383a). The minutes from a contact's first message to their booked appointment show on the contact screen and in the owner intelligence room's dashboard summary; while the room is live, `records/today.md` and `records/time-to-booked.md` are redrawn on every schedule change, and the platform runs the nightly `records:rebuild` once per business-local date between 00:10 and 01:00. `gate:export` counts only texts that reached the customer's phone, reads `original_text` one way on every path, and exports the `answered` resolution and the code-assembled kinds. The live check that cron turns the day over after 00:10 waits for the Phase 12 first deploy (WINDOWS.md row 88). Review: 12 findings, 9 fixed, IN-03 and IN-08 accepted with no change, IN-05 deferred to Phase 12's planning notes (09-REVIEW-DISPOSITION.md).
 
+v2.0 Model Home: Phase 10 Walk Tests and the Gate completed 2026-12-14 (12 plans; verification 4/4 after review fixes WR-01, WR-03 and WR-04; UAT 5/5; full suite 3735 tests; CI green on both databases, run 48700970183 at cd14648, before the review fixes). No folder change goes live until scripted customers have walked through it: the sync checks the walk files in `tests/`, and every sync that would activate a candidate replays each walk from Ian's `walks:record` recording on a frozen clock, with today's bars and every code-made check; a failed, unrecorded or erroring walk is one plain line on the Business Folder page and in `changelog.md`, and the previous version stays live. "Dana end to end" passes as a walk and as a feature test, from first text to a booked appointment with the owner alert, card, `records/today.md` and reminder. The bars and two `rules/triage.md` rewords were approved by Ian against one recording (D-28), and the shipped Booking wording stays. Review: WR-05 and WR-06 open for Ian's triage; WR-02 and IN-01 to IN-04 deferred by Ian (10-REVIEW-DISPOSITION.md). Before the first sync on any new instance, `walks:record` runs for each business (Phase 12 planning notes, D-26).
+
 ## Current Milestone: v2.0 Model Home
 
 **Goal:** A cookie-cutter house that is a starting point for any business: every room built to one standard around the project, so a business is set up by walking the rooms and furnishing them at setup. Wording, policies and which rooms a business uses are the business's own decisions, not built in.
@@ -70,13 +72,13 @@ Full list with IDs: `.planning/REQUIREMENTS.md`. Roadmap: `.planning/ROADMAP.md`
 - ✓ The spine: every new lead opens a project named in the business's own word (Job, Project, Matter, Case, Work order, Engagement, checked by the sync), tied to its contact and conversation and shown on the customer card; the owner opens a second project, closes, reopens and renames from the contact screen, each through one action that records who did it, and nothing else writes projects; the front desk is unchanged (PROJ-01, PROJ-02). The leads room is at the standard, optional, and lists the newest open projects on the dashboard (ROOM-07, LEAD-05) — Phase 7, v2.0
 - ✓ Booking: availability from `hours.md` and each service's duration, a tap-to-choose link page that books at once (WCAG 2.2 AA, walked by keyboard and VoiceOver), appointments on the project, timeline, card and Schedule page, a confirmation and reminders sent once inside the send window, owner alerts once, and the schedule and booking room at the standard (ROOM-12, BOOK-01 to BOOK-05, A11Y-02) — Phase 8, v2.0
 - ✓ Owner intelligence: minutes to booked on the contact and in a dashboard summary, `records/today.md` redrawn on every schedule change with a nightly rebuild of `records/`, `gate:export` counting only what went out with one `original_text` on every path, and the owner intelligence room at the standard (ROOM-13, RECS-02, BOOK-06, GATE-05) — Phase 9, v2.0
+- ✓ Walk tests gate every activation: walk files in `tests/*.md` are checked by the sync in plain words; every sync that would activate a candidate replays each walk from a recording against it, and activates only if validation and every walk pass, otherwise the previous version stays live and the failing file, turn and check show on the Business Folder page and in `changelog.md`; "Dana end to end" passes as a walk and as a feature test (WALK-01, WALK-02, WALK-03) — Phase 10, v2.0
 
 ### Active
 
 Committed scope (SPEC: Sprints 0 to 2), v1:
 
 - Owner loop: parked to backlog 999.5 on 2026-10-19 (Ian), pulled by the first client with staff. See Key Decisions, "The model home is the next milestone".
-- [ ] Walk tests in `tests/*.md` run on every sync and gate activation; "Dana end to end" passes (was Phase 3; in v2.0 Model Home, v1 closed at 02.1 on 2026-10-19)
 - [ ] The rest of v2.0 Model Home: see Current Milestone above; IDs in `.planning/REQUIREMENTS.md`.
 
 Pulled by a real client, one at a time (v2, Backlog in ROADMAP.md): quote/invoice/paid, voice, automations, settings by conversation and connectors.
@@ -144,7 +146,7 @@ Locked by docs/DECISIONS.md (all dated 2026-10-10). GSD must not reopen these. I
 Phase 2 decisions (full log: `.planning/milestones/v1.0-phases/02-text-front-desk/02-CONTEXT.md`, D-01 to D-56). The ones later phases lean on:
 
 - **D-01/D-02** A reply sends on its own only when the agent's label, the code checks and Jev all agree; the code checks are a hard veto and Jev can only hold, never force a send.
-- **D-03, D-45, D-56** Fail closed: a Jev failure or low certainty holds the draft. Yes/no bars are per question in `config/gate.php`: price and discount 0.075, promise and complaint 0.15 (D-56 amends D-45 after UAT).
+- **D-03, D-45, D-56** Fail closed: a Jev failure or low certainty holds the draft. Yes/no bars are per question in `config/gate.php`: price and discount 0.075, promise and complaint 0.15 (D-56 amends D-45 after UAT). Complaint, promise, the asks_for_person floor and intent confidence were moved by Phase 10 D-28 (below).
 - **D-28/D-54** At most one live draft per conversation; an approved draft becomes the sent message (same row, `sent_at` records when it went out).
 - **D-37** Before a real client goes live, every provider an agent file names gets a no-retained-copy (ZDR) route.
 - Owner loop work (staff approvers, approve by reply, email alerts, assist mode) was split into Phase 02.1 on 2026-10-11, renumbered to Phase 02.2 on 2026-10-14 when Faster Answers went first.
@@ -243,6 +245,14 @@ The chokepoint rule (Ian, 2026-10-22):
 - **Why (Ian):** every agent can answer what it decided, how it was checked and who approved it, and the record it leaves is the business's own decision history.
 - Affects: customer communication, marketing, sales, operations, finance, team, owner intelligence, knowledge, connectors and data, safety and compliance.
 
+Phase 10 decisions (full log: `.planning/phases/10-walk-tests-and-the-gate/10-CONTEXT.md`, D-01 to D-28). The ones later phases lean on:
+
+- **D-01, D-02, D-03** The walk gate replays recordings. Ian's `walks:record` plays each walk once live (the model and Jev, sending nothing); every sync that would activate a candidate replays the model's replies and Jev's raw scores against it with today's bars, and every code-made check runs on the candidate as it is. Inside the walk gate only, a test classifier replays Jev's scores (Ian's explicit approval, 2026-11-20); Jev stays live for every real customer text. Nothing re-records automatically. Affects: knowledge, customer communication, safety and compliance, operations.
+- **D-04, D-05, D-27** A changed prompt or triage question makes a walk stale: it is still replayed and reported to Ian, never refused or shown to the owner as work. A walk with no recording, a changed customer turn, or a candidate that asks for more replies than were recorded is refused as unrecorded and the previous version stays live; the gate never guesses a reply. Affects: knowledge, operations.
+- **D-06, D-26** Recordings live in the database, never in the business folder, so a re-record mints no version. A new instance has none, so `walks:record` runs for each business before its first sync (Phase 12 planning notes). Affects: knowledge, connectors and data, operations, safety and compliance.
+- **D-20** Amends 02 D-52: the reply cap counts only texts that answer a customer text. Booking confirmations and reminders no longer count; a paused conversation still refuses them (D-21). Affects: customer communication, safety and compliance, operations.
+- **D-28 (Ian, 2026-12-10, approved against one recording)** Bars in `config/gate.php`: `complaint_max_yes` 0.3, `promise_max_yes` 0.5, `gate_check_max_yes` (only the asks_for_person unsure floor, D-16) 0.6, `intent_min_confidence` 0.7; price, discount and life safety stay at 0.075 and the hand-off at 0.85. The shipped Booking wording stays; both rewrites were rejected. Two rewords in the example `rules/triage.md` (the scheduling intent, the promise question) fixed the labels instead of the numbers. Measured: 45 of 45 plain texts send, 20 of 20 risky texts hold or hand off, all nine example walks pass. The calibration set is 15 items, so these are starting lines, revisited once owner overrules give labeled examples. Affects: safety and compliance, customer communication, knowledge.
+
 Open decisions (not locked; each has a trigger for deciding):
 
 | Decision | Decide when | Notes |
@@ -309,4 +319,4 @@ This document evolves at phase transitions and milestone boundaries.
 5. Update Context with current state.
 
 ---
-*Last updated: 2026-11-18 after Phase 9*
+*Last updated: 2026-12-14 after Phase 10*

@@ -22,10 +22,10 @@ progress:
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-11-18)
+See: .planning/PROJECT.md (updated 2026-12-14)
 
 **Core value:** Finish the customer conversation fast: minutes from first contact to a booked appointment, with the business running from a folder the owner controls and no change going live untested.
-**Current focus:** Phase 10 — Walk Tests and the Gate
+**Current focus:** Phase 11 — Phone Design Pass
 
 ## Current Position
 
@@ -34,7 +34,7 @@ Plan: Not started
 Status: Ready to plan
 Last activity: 2026-12-14 — Phase 10 complete, transitioned to Phase 11
 
-Progress: [████████░░] 78% (6 of 9 v2.0 phases complete)
+Progress: [████████░░] 78% (7 of 9 v2.0 phases complete)
 
 ## Performance Metrics
 
@@ -354,7 +354,7 @@ Full log in PROJECT.md Key Decisions (DEC-01 to DEC-14 locked; do not reopen). M
 - [Phase 10]: WalkWorldReader reads visits through the contact relation and the send rows and never imports the appointment model
 - [Phase 10]: WALK-02, D-05: a walk is matched to its recording by file path, a hash of its customer turns and the as_built variant; a changed customer turn finds none and the walk is refused as unrecorded
 - [Phase 10]: WALK-02, D-04, D-27: a stale walk is replayed and never refused; one that failed or needs a new recording gets a shorter stale note, one that passed says it still passed its checks
-- [Phase 10]: WALK-02, rule 10: WalkGateResult scrubs every finished line, deleting exclamation points and turning an em dash into a hyphen, whatever an error message or an owner-written name holds
+- [Phase 10]: WALK-02, rule 10: WalkGateResult scrubs every finished line, deleting exclamation points and turning an em dash into a hyphen, whatever an error message or an owner-written name holds. Superseded: Ian removed the scrub on 2026-11-26; `plain()` only marks hidden characters, and owner values and error text are shown as written (10-05-SUMMARY.md)
 - [Phase 10]: 10-06: walks:record keeps a recording even when its checks did not pass (the sync decides) and stores nothing for a walk where the model or Jev did not answer; the console count 'Jev readings' counts every Jev result kept (readings plus words checks)
 - [Phase 10]: 10-06: the Booking wording is supplied as data (BookingSectionWording) and bound only in the walk world; FrontDeskPrompt reads its two texts through two private methods and the constants are unchanged
 - [Phase 10]: 10-11: the price walk's text and tape for page cases live in tests/Feature/Walks/WalkHelpers.php (pricingWalkText, pricingWalkTape) so BusinessFolderPageTest gains only its require_once line and new cases
@@ -363,6 +363,12 @@ Full log in PROJECT.md Key Decisions (DEC-01 to DEC-14 locked; do not reopen). M
 - [Phase 10]: 10-08: the plain walk's turn 1 reading carries complaint 0.05 at confidence 0.97, so the lowered complaint bar case (0.03) trips on the walk's own recorded score (Ian, 2026-11-26)
 - [Phase 10]: 10-08: the person walk's customer sentence avoids the AsksForPerson keyword list so Jev's reading decides; the person-bar case asserts the NeedsRecording line because a recording that hands off before the model is asked holds no turn-1 model reply (Ian, 2026-11-26)
 - [Phase 10]: 10-09: D-13's stop is judged once per check (complaint, promise, asks_for_person under its floor); a walk turn is one text in the combined block and the model's never-on-its-own label holds it (Rule 2)
+- [Phase 10, close 2026-12-14]: WALK-01 to WALK-03 shipped in 12 plans. Verification passed 4/4 after review fixes WR-01, WR-03 and WR-04; UAT 5/5 (Ian kept the error-stop owner line as written); full suite 3735 tests; CI green on both legs, run 48700970183 at cd14648 (before the review fixes, so the next push re-runs them on Postgres). Key decisions, full log in PROJECT.md Key Decisions and 10-CONTEXT.md:
+  - D-01 to D-03: the gate replays Ian's `walks:record` recording (model replies and Jev's raw scores) against each candidate with today's bars; a test classifier stands in for Jev inside the walk gate only
+  - D-04, D-05, D-27: a stale walk is replayed and reported to Ian, never refused; an unrecorded walk, a changed customer turn or a call past the recording is refused and the previous version stays live
+  - D-06, D-26: recordings live in the database, not the folder; a new instance needs `walks:record` per business before its first sync (Phase 12)
+  - D-20: the reply cap no longer counts booking confirmations and reminders (amends 02 D-52)
+  - D-28: complaint 0.3, promise 0.5, asks_for_person floor 0.6, intent confidence 0.7; shipped Booking wording kept; two `rules/triage.md` rewords; 45/45 plain send, 20/20 risky hold, from a 15-item calibration set
 
 ### Pending Todos
 
@@ -392,11 +398,10 @@ Full log in PROJECT.md Key Decisions (DEC-01 to DEC-14 locked; do not reopen). M
 - [Phase 6, re-verified again 2026-10-28]: those fixes made 06-VERIFICATION.md stale, so execute-phase re-ran the gates. Validation 0 gaps; security 19/19 closed (evidence refreshed for T-6-04, T-6-14, T-6-16, T-6-17); TDD gate 0 violations; full suite 2278 green on SQLite; verification passed (5/5). The third review (06-REVIEW.md, affa8d8) found 3 warnings and 2 info, all open for Ian's triage: WR-01 a mixed text-plus-form burst can get a second note and alert after a crash between the alert and the finished marker (close to the old WR-02, design kept); WR-02 a reporter that dies after claiming is not reported when failed() arrives inside the 2-minute lease (triage before Phase 8, BOOK-05); WR-03 a room can claim a widget another room adds in its sections (no shipped room has sections); IN-01 migration 000006 edited in place (not on main, harmless); IN-02 two tests tied to SQL text. The new review reused ids WR-01 to WR-03 and IN-01 and IN-02, so 06-REVIEW-DISPOSITION.md (90a7304) dropped the first review's decisions under those ids (WR-01 won't fix, WR-02 design kept, WR-03 and IN-01 fixed, IN-02 open); they are in a9f27a2's version of the file. Postgres not re-run after the lease fix; CI on the pushed branch confirms.
 - [Phase 6, carried]: the CI pgsql leg for 06-04 to 06-07 (.planning/WINDOWS.md entries 30 to 33) is confirmed after Ian pushes the phase branch. The verifier's local Postgres 17 run passed the full suite (2267 tests) on 2026-10-28.
 - [Phase 7, carried]: review info findings open for Ian's triage (07-REVIEW-DISPOSITION.md): IN-02, IN-03, IN-06 and IN-08 to IN-11; IN-08 (the focus wait catches every error, not only the timeout) is the one worth fixing before the next browser walk. WINDOWS rows 38 and 44 now belong to Phase 11. BLUEPRINT records three UAT follow-ups: phone numbers shown raw (Phase 11), VoiceOver "clickable" on plain text (Phase 11), and the example triage life_safety question counting a furnace as a plugged-in appliance (reword after Phase 7)
-- [Phase 3]: Walk-test determinism, reminder timing and the BOOK-06 and RECS-02 scope are undefined in the SPEC. Now Phases 10, 8 and 9 of v2.0. Reminder timing settled in Phase 8, the BOOK-06 and RECS-02 scope in Phase 9; walk-test determinism is Phase 10's.
 - [Phase 8, carried]: increment review triaged by Ian on 2026-11-12 (08-REVIEW-DISPOSITION.md): IN-13 (the visit-changed reason is also given when only the wording or zone changed) deferred to Phase 9 next to IN-06, fix a reason true in every case, "the line changed after it was shown", plus the BLUEPRINT line; IN-14 closed with no change (no folder can be in that state: the example folder is at version 2 with visit_line and every sync requires it); IN-15 fixed (docs/SETUP.md section 13, Upgrading a business folder). IN-07 to IN-09 stay open; IN-06 deferred to Phase 9 (the nightly rebuild). IN-13 closed in 09-01 and IN-06 in 09-06 (Phase 9).
-- [Phase 8, carried to Phase 10]: the front desk's Booking section wording (BOOKING_ONLINE, BOOKING_VISIT_BOOKED) is measured and settled with the walk tests next to the bar calibration, so a booked customer's time question and a link resend send on their own (ROADMAP Phase 10 planning notes; 08-UAT.md check 8).
-- [Phase 10, close condition (Ian, 2026-11-21; updated 2026-12-10)]: Ian's live recording (`walks:record`, run by Ian between 2026-11-28 and 2026-12-10, never by an executor) and his one decision are done: the bars, today's Booking wording kept and two `rules/triage.md` rewords, approved together against one recording (10-CONTEXT.md D-28). Phase 10 closes after the follow-up approved-values plan is planned and executed; it writes D-28's values and rewords test-first (D-17 step 4). The executed build plans 10-01 to 10-11 do not close the phase on their own.
 - [Phase 9, carried]: WINDOWS.md row 88 (cron runs `schedule:run` every minute and `records/today.md` names the new day after 00:10 business time) stays open until the Phase 12 first deploy (09-UAT.md test 2). IN-05 (cap or group the missing-folder reports) is in Phase 12's planning notes. Two older contact-screen VoiceOver findings (the Phone value read as one number; "empty term" before each label and value) go to the Phase 11 walk (8c2d19e). Accepted as flagged in 09-04 and 09-05: a contact rename or a time-zone change redraws `today.md` only at the next schedule change or the nightly run.
+- [Phase 10, review]: two warnings open for Ian's triage (10-REVIEW-DISPOSITION.md), both failing closed. WR-05: each `ScratchWorld` restore closure is still all-or-nothing inside, so a failure partway through one can leave `queue.default` on `sync`. WR-06: `WalkRunner` replay and record let a failing `close()` mask the walk's real result. Deferred by Ian on 2026-12-14 with reasons: WR-02 (recording turns keyed by script position while the script hash covers only customer texts; take it with the next re-record) and IN-01 to IN-04 (cleanup next time each file is touched).
+- [Phase 10, carried]: the walk gate's operator notice (how Ian learns a client's walks are stale or unrecorded, D-25) is on BLUEPRINT's before-first-client list; `walks:record` for each business before the first sync on any new instance (D-26) is in Phase 12's planning notes. The D-28 bars come from a 15-item calibration set and are starting lines, revisited once owner overrules give labeled examples. The CI run that passed (48700970183) predates the review fixes; the next push re-runs the new `ScratchWorldTest` and `WalkGateTest` cases on Postgres.
 
 ### Quick Tasks Completed
 
@@ -433,11 +438,12 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-11-27T15:07:39.275Z
+Last session: 2026-12-14T21:01:55.000Z
 Stopped at: Phase 10 complete, ready to plan Phase 11
 Resume file: None
 
 ## Operator Next Steps
 
-- Review, push and merge the Phase 9 branch (gsd/phase-09-owner-intelligence); CI was green on both legs at 0df383a (run 44374318071); the commits after it are docs only
-- Discuss Phase 10 with /gsd-discuss-phase 10, then plan it with /gsd-plan-phase 10
+- Triage WR-05 and WR-06 in 10-REVIEW-DISPOSITION.md
+- Review, push and merge the Phase 10 branch (gsd/phase-10-walk-tests-and-the-gate); CI was green on both legs at cd14648 (run 48700970183), before the three review fixes, so confirm the next run
+- Discuss Phase 11 with /gsd-discuss-phase 11 (no context yet; it also settles where the full visual pass sits), then plan it with /gsd-plan-phase 11
