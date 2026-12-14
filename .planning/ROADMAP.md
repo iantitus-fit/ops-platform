@@ -35,7 +35,7 @@ Full details: [milestones/v1.0-ROADMAP.md](milestones/v1.0-ROADMAP.md)
 - [x] **Phase 7: The Spine and Leads** - Every new lead opens a project in the business's own word, and the leads room joins at the standard (completed 2026-11-01)
 - [x] **Phase 8: Schedule and Booking** - A customer books a time from a link, and the owner sees it and is told about it (completed 2026-11-12)
 - [x] **Phase 9: Owner Intelligence** - Minutes to booked, today's schedule and the nightly rebuild can be read, and `gate:export` reports only what went out (completed 2026-11-18)
-- [ ] **Phase 10: Walk Tests and the Gate** - No folder change goes live until scripted customers have walked through it, and Dana books end to end
+- [x] **Phase 10: Walk Tests and the Gate** - No folder change goes live until scripted customers have walked through it, and Dana books end to end (completed 2026-12-14)
 - [ ] **Phase 11: Phone Design Pass** - Every owner-facing screen works on a phone, including the dashboard, the Needs you card and the Business Folder page
 - [ ] **Phase 12: Tour Deploy** - A staging instance shows the fictional example business behind an invite-only login
 
@@ -384,7 +384,7 @@ Plans:
   3. When validation and every walk test pass, the candidate goes live as before.
   4. "Dana end to end" passes: a scripted customer texts in, answers the intake questions, picks a time and is booked, with the owner alerted, the card and records updated, and a reminder queued. It passes as a walk test and as a feature test.
 
-**Plans**: 12/12 plans executed (build), then Ian's live recording and decision (D-28, 2026-12-10), then 10-12, the follow-up approved-values plan (D-17 step 4); the phase closes only after 10-12
+**Plans**: 12/12 plans complete (build), then Ian's live recording and decision (D-28, 2026-12-10), then 10-12, the follow-up approved-values plan (D-17 step 4); the phase closes only after 10-12
 
 Plans:
 **Wave 1**
@@ -493,7 +493,7 @@ Phases execute in numeric order: 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 �
 | 7. The Spine and Leads | 9/9 | Complete    | 2026-11-01 |
 | 8. Schedule and Booking | 26/26 | Complete    | 2026-11-12 |
 | 9. Owner Intelligence | 6/6 | Complete    | 2026-11-18 |
-| 10. Walk Tests and the Gate | 12/12 | In Progress | - |
+| 10. Walk Tests and the Gate | 12/12 | Complete    | 2026-12-14 |
 | 11. Phone Design Pass | 0/TBD | Not started | - |
 | 12. Tour Deploy | 0/TBD | Not started | - |
 
