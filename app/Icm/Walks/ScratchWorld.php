@@ -94,7 +94,12 @@ class ScratchWorld
             $world->seed($compiled);
         } catch (Throwable $exception) {
             // Each swap noted its own restore the moment it was made, so closing puts back exactly what was swapped.
-            $world->close();
+            // A failure while closing is reported, and the failure that stopped the opening is the one rethrown.
+            try {
+                $world->close();
+            } catch (Throwable $closeFailure) {
+                report($closeFailure);
+            }
 
             throw $exception;
         }
@@ -163,7 +168,8 @@ class ScratchWorld
     }
 
     /**
-     * Put the real app back: every part open() swapped, last swapped first. Safe to call twice.
+     * Put the real app back: every part open() swapped, last swapped first. Safe to call twice. A restore that throws
+     * does not stop the ones after it; once all have run, the first failure is rethrown.
      */
     public function close(): void
     {
@@ -172,9 +178,18 @@ class ScratchWorld
         }
 
         $this->closed = true;
+        $failure = null;
 
         while (($restore = array_pop($this->restores)) !== null) {
-            $restore();
+            try {
+                $restore();
+            } catch (Throwable $exception) {
+                $failure ??= $exception;
+            }
+        }
+
+        if ($failure !== null) {
+            throw $failure;
         }
     }
 

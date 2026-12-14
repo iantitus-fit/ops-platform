@@ -20,7 +20,10 @@ use App\Models\User;
 use App\Rooms\ScheduleAndBooking\Availability;
 use App\SendRule\Classifier;
 use Carbon\CarbonImmutable;
+use Illuminate\Cache\CacheManager;
 use Illuminate\Database\Eloquent\JsonEncodingException;
+use Illuminate\Http\Client\Factory as HttpFactory;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -277,4 +280,77 @@ it("writes no card into the owner's folder", function () {
     expect($inside['path'])->not->toBe($ownersFolder)
         ->and($inside['cards'])->not->toBe([])
         ->and($after)->toBe($before);
+});
+
+/**
+ * A cache manager that works while a world is open and throws when close() sets the default store back.
+ */
+function cacheThatBreaksOnRestore(string $message): CacheManager
+{
+    return new class(app(), $message) extends CacheManager
+    {
+        public function __construct($app, private string $message)
+        {
+            parent::__construct($app);
+        }
+
+        public function setDefaultDriver($name)
+        {
+            if ($name !== 'walk') {
+                throw new RuntimeException($this->message);
+            }
+
+            parent::setDefaultDriver($name);
+        }
+    };
+}
+
+/**
+ * The globals close() puts back that a broken cache or HTTP restore does not touch.
+ *
+ * @param  array<string, mixed>  $globals
+ * @return array<string, mixed>
+ */
+function scratchGlobalsBesideCacheAndHttp(array $globals): array
+{
+    return Arr::except($globals, ['cache', 'walkCacheStore', 'queue', 'stray']);
+}
+
+it('runs every restore when one throws and rethrows the first failure (WR-03)', function () {
+    Carbon::setTestNow('2026-11-20 08:15:00');
+    $before = scratchGlobals();
+
+    $world = ScratchWorld::open(activateExampleFolder()->compiled);
+
+    $realHttp = Http::getFacadeRoot();
+    $realCache = Cache::getFacadeRoot();
+
+    // Last swapped is first put back: the HTTP restore runs before the cache restore, so its failure is the first.
+    Http::swap(new class extends HttpFactory
+    {
+        public function preventStrayRequests($prevent = true)
+        {
+            throw new RuntimeException('the HTTP restore broke');
+        }
+    });
+    Cache::swap(cacheThatBreaksOnRestore('the cache restore broke'));
+
+    expect(fn () => $world->close())->toThrow(RuntimeException::class, 'the HTTP restore broke');
+
+    Http::swap($realHttp);
+    Cache::swap($realCache);
+
+    expect(scratchGlobalsBesideCacheAndHttp(scratchGlobals()))->toBe(scratchGlobalsBesideCacheAndHttp($before))
+        ->and(File::isDirectory($world->recordsPath()))->toBeFalse();
+});
+
+it('keeps the original failure when closing a half-opened world also fails (WR-03)', function () {
+    Carbon::setTestNow('2026-11-20 08:15:00');
+    $before = scratchGlobals();
+
+    Cache::swap(cacheThatBreaksOnRestore('the cache restore broke'));
+
+    expect(fn () => ScratchWorld::open(['not' => NAN]))->toThrow(JsonEncodingException::class);
+
+    expect(scratchGlobalsBesideCacheAndHttp(scratchGlobals()))->toBe(scratchGlobalsBesideCacheAndHttp($before));
 });
