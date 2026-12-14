@@ -2,6 +2,7 @@
 
 namespace App\Icm\Walks;
 
+use App\Enums\AlertReason;
 use App\Enums\MessageAuthor;
 use App\Enums\MessageDirection;
 use App\Enums\MessageKind;
@@ -16,6 +17,7 @@ use App\Records\CustomerCard;
 use App\Records\MarkdownText;
 use App\Records\RecordsWriter;
 use App\Rooms\ScheduleAndBooking\BookingSettings;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Collection;
 
@@ -61,6 +63,20 @@ class WalkWorldReader
     }
 
     /**
+     * Whether the front desk stopped with an error in the step: ProcessInbound catches the error and alerts the owner
+     * that the front desk failed, so that alert, made after the mark taken before the step, is the sign of it.
+     *
+     * @param  array{message: int, alert: int, paused: string|null}  $before
+     */
+    public function frontDeskFailedSince(array $before): bool
+    {
+        return OwnerAlert::query()
+            ->where('id', '>', $before['alert'])
+            ->where('reason', AlertReason::FrontDeskFailed->value)
+            ->exists();
+    }
+
+    /**
      * What the front desk and the owner's alerts did in one step. The step's rows are the ones made after the marks taken
      * before it.
      *
@@ -72,7 +88,7 @@ class WalkWorldReader
      */
     public function turn(int $turn, WalkStepKind $kind, array $before, ?Contact $persona): WalkTurnObservation
     {
-        $ownerAlerted = OwnerAlert::query()->where('id', '>', $before['alert'])->exists();
+        $ownerAlerted = $this->alertsBesideFrontDeskFailures()->where('id', '>', $before['alert'])->exists();
 
         if ($persona === null) {
             return WalkTurnObservation::quiet($turn, $kind, $ownerAlerted);
@@ -119,8 +135,19 @@ class WalkWorldReader
             reminderQueued: $visits->isNotEmpty() && $this->reminderWaits($visits->pluck('id')->all()),
             cardShowsVisit: $persona !== null && $this->cardShowsAVisit($persona, $visits),
             todayListsVisit: $this->todayListsAVisit($visits),
-            ownerAlertedInWalk: OwnerAlert::query()->exists(),
+            ownerAlertedInWalk: $this->alertsBesideFrontDeskFailures()->exists(),
         );
+    }
+
+    /**
+     * The owner's alerts that count as the owner being alerted. An alert that the front desk failed is the walk breaking,
+     * not the behaviour under test, so it never satisfies owner alerted (WR-01).
+     *
+     * @return Builder<OwnerAlert>
+     */
+    private function alertsBesideFrontDeskFailures(): Builder
+    {
+        return OwnerAlert::query()->where('reason', '!=', AlertReason::FrontDeskFailed->value);
     }
 
     /**

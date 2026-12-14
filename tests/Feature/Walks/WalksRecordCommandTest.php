@@ -1,6 +1,7 @@
 <?php
 
 use App\Ai\AgentFile;
+use App\Ai\AgentRun;
 use App\Ai\Agents\FrontDeskAgent;
 use App\Ai\BookingSectionWording;
 use App\Ai\FrontDeskPrompt;
@@ -12,11 +13,15 @@ use App\Icm\Walks\WalkFingerprint;
 use App\Models\Contact;
 use App\Models\Conversation;
 use App\Models\IcmVersion;
+use App\Models\Message;
 use App\Models\WalkRecording;
 use App\SendRule\Classifier;
 use App\SendRule\FakeClassifier;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Symfony\Component\Console\Output\BufferedOutput;
@@ -535,4 +540,25 @@ it('still prints a count of 0 (Ian, 2026-11-26)', function () {
     expect($exit)->toBe(0)
         ->and($lines)->toHaveCount(1)
         ->and($lines[0])->toStartWith('Recorded tests/person.md: 0 model replies, 1 Jev reading, 0 Jev reply checks. Its checks ');
+});
+
+it('keeps no recording when the front desk stopped with an error (WR-01)', function () {
+    activateExampleFolder();
+    layWalk('tests/price.md', recordPriceWalkText());
+
+    app()->instance(RunFrontDeskAgent::class, new class(app(FrontDeskPrompt::class)) extends RunFrontDeskAgent
+    {
+        public function handle(AgentFile $agent, Conversation $conversation, Collection $burst, ?Message $waitingDraft = null, bool $coverBoth = false, ?CarbonInterface $budgetFrom = null): AgentRun
+        {
+            throw new UnexpectedValueException('The answer has no label from the fixed vocabulary.');
+        }
+    });
+
+    Exceptions::fake();
+
+    [$exit, $lines] = recordRun(['walk' => ['tests/price.md']]);
+
+    expect($exit)->toBe(1)
+        ->and($lines)->toBe(['tests/price.md, turn 1: the front desk did not answer (it stopped with an error). Nothing was recorded for this walk.'])
+        ->and(WalkRecording::query()->count())->toBe(0);
 });

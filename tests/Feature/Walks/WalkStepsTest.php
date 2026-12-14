@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\AlertReason;
 use App\Icm\ActiveConfig;
 use App\Icm\Walks\ScratchWorld;
 use App\Icm\Walks\WalkCheck;
@@ -9,9 +10,11 @@ use App\Icm\Walks\WalkRunner;
 use App\Icm\Walks\WalkStepKind;
 use App\Icm\Walks\WalkTape;
 use App\Icm\Walks\WalkTurnObservation;
+use App\Icm\Walks\WalkWorldReader;
 use App\Icm\Walks\WalkWorldState;
 use App\Models\Appointment;
 use App\Models\BookingSend;
+use App\Models\OwnerAlert;
 use Carbon\CarbonImmutable;
 
 require_once __DIR__.'/WalkHelpers.php';
@@ -260,4 +263,19 @@ it('fails the card and records checks when nothing was booked (D-09)', function 
     expect($result->outcome)->toBe(WalkOutcome::Failed)
         ->and($result->failure->turn)->toBe(2)
         ->and($result->failure->words)->toBe("the customer's card does not show the visit");
+});
+
+it('does not count a front desk failure alert as the owner being alerted (WR-01)', function () {
+    $reader = new WalkWorldReader;
+    $before = $reader->mark();
+
+    OwnerAlert::factory()->create(['reason' => AlertReason::FrontDeskFailed]);
+
+    expect($reader->turn(1, WalkStepKind::Says, $before, null)->ownerAlerted)->toBeFalse()
+        ->and($reader->world(null)->ownerAlertedInWalk)->toBeFalse();
+
+    OwnerAlert::factory()->create(['reason' => AlertReason::DraftWaiting]);
+
+    expect($reader->turn(1, WalkStepKind::Says, $before, null)->ownerAlerted)->toBeTrue()
+        ->and($reader->world(null)->ownerAlertedInWalk)->toBeTrue();
 });

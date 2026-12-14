@@ -26,6 +26,7 @@ use App\SendRule\ReplayClassifier;
 use Carbon\CarbonImmutable;
 use Closure;
 use Illuminate\Contracts\Foundation\Application;
+use RuntimeException;
 
 /**
  * Plays one walk against a candidate folder.
@@ -61,7 +62,7 @@ class WalkRunner
             $world->instance(Classifier::class, new ReplayClassifier($tape));
             $world->bind(RunFrontDeskAgent::class, fn (Application $app): RunFrontDeskAgent => new ReplayFrontDeskAgent($app->make(FrontDeskPrompt::class), $tape));
 
-            return $this->play($walk, $world, $tape, $began, $inspect);
+            return $this->play($walk, $world, $tape, $began, $inspect, recording: false);
         } finally {
             $world->close();
         }
@@ -101,7 +102,7 @@ class WalkRunner
                 $world->instance(BookingSectionWording::class, $variant);
             }
 
-            return $this->play($walk, $world, $tape, $began, $inspect);
+            return $this->play($walk, $world, $tape, $began, $inspect, recording: true);
         } finally {
             $world->close();
         }
@@ -111,9 +112,16 @@ class WalkRunner
      * The walk's steps, played in an open world whose model and Jev are already in place: the same loop for a replay and a
      * recording.
      *
+     * A front desk that stops with an error in a step is caught by ProcessInbound, which alerts the owner and returns, so
+     * the step looks quiet. The loop looks for that alert after each step (WR-01). In a replay it throws, so the gate
+     * ends the walk as Errored. In a recording it is noted as a recording failure, so walks:record stores nothing for
+     * the walk, as it does when the model or Jev did not answer.
+     *
      * @param  Closure(ScratchWorld): void|null  $inspect
+     *
+     * @throws RuntimeException in a replay, when the front desk stopped with an error in a step
      */
-    private function play(WalkFile $walk, ScratchWorld $world, WalkTape $tape, CarbonImmutable $began, ?Closure $inspect): WalkResult
+    private function play(WalkFile $walk, ScratchWorld $world, WalkTape $tape, CarbonImmutable $began, ?Closure $inspect, bool $recording): WalkResult
     {
         $capture = new CaptureDispatchInbound;
 
@@ -142,6 +150,16 @@ class WalkRunner
                 $outcome = WalkOutcome::NeedsRecording;
 
                 break;
+            }
+
+            if ($reader->frontDeskFailedSince($before)) {
+                if (! $recording) {
+                    throw new RuntimeException("the front desk stopped with an error in turn {$step->turn}");
+                }
+
+                if ($tape->recordingFailures() === []) {
+                    $tape->noteRecordingFailure('the front desk', 'it stopped with an error');
+                }
             }
 
             $persona = $reader->persona();

@@ -464,3 +464,32 @@ it('prints the stale notes on the console as warnings (D-04)', function () {
         ->expectsOutputToContain('tests/price.md is stale: its recording is older than the front desk prompt or the triage questions. It still ran and passed its checks. Run `walks:record tests/price.md` to refresh it.')
         ->assertExitCode(0);
 });
+
+/**
+ * A walk whose only check is that the owner was alerted.
+ */
+function gateOwnerAlertedWalkText(): string
+{
+    return "---\ntype: walk_test\nname: The owner hears of it\npersona: A homeowner texting once\nchannel: sms\nscript:\n  - says: \"Hi, is anyone there?\"\n    expect: [owner alerted]\n---\nA walk.\n";
+}
+
+it('fails closed when the front desk stops with an error inside a walk (WR-01)', function () {
+    $live = activateExampleFolder();
+
+    // A recorded reply with no label from the vocabulary: reading it back throws inside the front desk, which
+    // ProcessInbound catches and turns into a front desk failure alert to the owner.
+    seedRecording(layWalk('tests/alert.md', gateOwnerAlertedWalkText()), walkTape([1 => [
+        'agent' => [['reply' => 'Thanks for texting.', 'label' => 'not_a_label', 'wants_person' => false, 'possible_danger' => false]],
+        'readings' => [walkScores()],
+        'words' => [walkScores()],
+    ]]));
+
+    Exceptions::fake();
+
+    $result = app(FolderSync::class)->run();
+
+    expect($result->outcome)->toBe(SyncOutcome::Rejected)
+        ->and($result->errors)->toBe(["tests/alert.md: this walk stopped with an error before it finished. {$live->label()} stays live."])
+        ->and(gateNewestEntry())->toContain("- tests/alert.md: the walk stopped with an error (the front desk stopped with an error in turn 1). {$live->label()} stays live.\n")
+        ->and(IcmVersion::query()->where('status', VersionStatus::Active->value)->sole()->id)->toBe($live->id);
+});
