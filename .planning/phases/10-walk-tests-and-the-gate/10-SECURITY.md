@@ -58,14 +58,14 @@ Built from the `<threat_model>` blocks of plans 10-01 to 10-12 (authored at plan
 | T-10-02 | Tampering | a booking text in a paused conversation | low | mitigate | OutboundSender's paused refusal is unchanged (D-21); Task 2 pins it for a cap pause (10-01) | closed |
 | T-10-SC | Tampering | npm/pip/cargo installs | high | accept | This plan installs no package (10-RESEARCH Package Legitimacy Audit: none) (10-01) | closed |
 | T-10-03 | Tampering | WalkFileChecks messages echoing owner values into changelog.md and the page | medium | mitigate | every echoed value through PlainWords::value or PlainWords::oneLine (80 characters, one line) and ValidationReport::lines() through HiddenCharacters::marked; a test echoes a value holding a line break (10-02) | closed |
-| T-10-04 | Denial of service | a huge walk file or a folder of many walks stalling every sync | medium | mitigate | script at most 30 items, says at most 1,600 characters, a wait at most 14 days, at most 50 walk files, each refused in plain words; tests for each cap (10-02) | closed |
+| T-10-04 | Denial of service | a huge walk file or a folder of many walks stalling every sync | medium | mitigate | script at most 30 items, says at most 1,600 characters, a wait at most 14 days, at most 50 walk files, each refused in plain words; tests for each cap (10-02) Re-verified 2026-12-14 after WR-04 (27d86b9): WalkStep::waitMinutes() caps an overlong wait at PHP_INT_MAX instead of overflowing to a TypeError, so WalkFileChecks refuses it with the plain 14-day line; WalkFileTest's three integer-overflow cases. | closed |
 | T-10-05 | Elevation of privilege | a room claiming a walk test | low | mitigate | walk tests stay the house's (RoomChecks.php:332); T2 and T3 keep expecting the ownership refusal; RoomRegistryTest:85 still refuses a room defining walk_test (10-02) | closed |
 | T-10-SC | Tampering | npm/pip/cargo installs | high | accept | This plan installs no package (10-RESEARCH Package Legitimacy Audit: none) (10-02) | closed |
 | T-10-06 | Information disclosure | a walk texting a customer or the owner for real (RaiseOwnerAlert sends at once, 10-RESEARCH F-7) | high | mitigate | channel driver forced to fake and a private FakeTextChannel instance; Http::preventStrayRequests in replay; ScratchWorldTest runs with the Twilio driver configured and with a live owner, and asserts nothing reaches either (10-03) | closed |
 | T-10-07 | Tampering | a walk reading or writing live rows (Availability reads every appointment) | high | mitigate | an in-memory SQLite database made the default for the walk; the candidate inserted there; ScratchWorldTest asserts live row counts unchanged and a live appointment invisible (10-03) | closed |
 | T-10-08 | Spoofing | a stand-in for Jev outside the walk gate (D-02) | high | mitigate | ReplayClassifier bound only through ScratchWorld::instance and restored in finally; ScratchWorldTest asserts the suite's Classifier object is back after a normal and a throwing walk (10-03) | closed |
 | T-10-09 | Tampering | a replay guessing a reply or a score it does not hold (D-27) | high | mitigate | the tape hands out only the current turn's entries in order; both seams throw when out and the outcome is NeedsRecording; ReplayTest covers a missing model reply and a missing reading (10-03) | closed |
-| T-10-10 | Tampering | globals left swapped after a walk (default connection, clock, bindings), changing the live request that ran Sync Now | high | mitigate | every swap recorded and restored in reverse order in finally; close() safe twice; ScratchWorldTest's throwing case checks each global (10-03) | closed |
+| T-10-10 | Tampering | globals left swapped after a walk (default connection, clock, bindings), changing the live request that ran Sync Now | high | mitigate | every swap recorded and restored in reverse order in finally; close() safe twice; ScratchWorldTest's throwing case checks each global (10-03) Re-verified 2026-12-14 after WR-03 (d8c741c): close() runs every restore even when one throws, then rethrows the first; open() reports a close failure and rethrows the opening failure; two new ScratchWorldTest cases. | closed |
 | T-10-SC | Tampering | npm/pip/cargo installs | high | accept | This plan installs no package (10-RESEARCH Package Legitimacy Audit: none) (10-03) | closed |
 | T-10-11 | Tampering | a check judged against live data or the owner's folder | high | mitigate | WalkWorldReader is called only by WalkRunner inside an open world (default connection walk, records in the temporary folder); ScratchWorldTest (10-03) and the WalkStepsTest cases run with live rows present (10-04) | closed |
 | T-10-12 | Repudiation | a failure line naming the wrong turn or check | medium | mitigate | checks run in stated order and the walk stops at the first failure (ruling 2); WalkStepsTest pins the turn and the words; WalkCheckTest pins every check's words (10-04) | closed |
@@ -76,13 +76,13 @@ Built from the `<threat_model>` blocks of plans 10-01 to 10-12 (authored at plan
 | T-10-16 | Tampering | markup or a line break from the folder reaching changelog.md or the stored errors | medium | mitigate | every line through HiddenCharacters::marked and owner values through PlainWords::oneLine in WalkGateResult, asserted by WalkWordsTest; the page's Blade {{ }} and the notification's e() are unchanged, and their escaping of a walk line is 10-11's T-10-39 (10-05) | closed |
 | T-10-17 | Denial of service | many or slow walks inside the Sync Now request | medium | mitigate | at most 50 walk files and 30 items each (10-02); the shipped set's timing is a UAT backstop; the icm:sync lock (120 s) keeps a second sync out (10-05) | closed |
 | T-10-18 | Elevation of privilege | a stale ActiveConfig instance serving the candidate after a refusal | high | mitigate | the world forgets ActiveConfig on open and close (10-03); WalkGateTest's Pitfall 6 case (10-05) | closed |
-| T-10-19 | Tampering | a walk that errors being skipped instead of refused | high | mitigate | any Throwable from a walk is an Errored entry that refuses activation and is reported; WalkGateTest's error case (10-05) | closed |
+| T-10-19 | Tampering | a walk that errors being skipped instead of refused | high | mitigate | any Throwable from a walk is an Errored entry that refuses activation and is reported; WalkGateTest's error case (10-05) Re-verified 2026-12-14 after WR-01 (fb9b95a): a front desk crash that ProcessInbound swallowed (a FrontDeskFailed owner alert made during the step) now throws in a replay, so WalkGate ends the walk Errored; that alert never counts as owner alerted; WalkGateTest and WalkStepsTest WR-01 cases. | closed |
 | T-10-SC | Tampering | npm/pip/cargo installs | high | accept | This plan installs no package (10-RESEARCH Package Legitimacy Audit: none) (10-05) | closed |
 | T-10-20 | Tampering | walks:record writing the business folder or minting a version | high | mitigate | the candidate comes from FolderSync::candidateForWalks() (no write); the world's records go to a temporary folder; Task 2 asserts the folder's file hashes and IcmVersion count unchanged (10-06) | closed |
 | T-10-21 | Information disclosure | the model or Jev key exposed by a recording run | medium | mitigate | keys stay in config (services.jev.key, provider keys in .env); the recorder stores only replies and scores; tests never reach HTTP (Http::preventStrayRequests) (10-06) | closed |
 | T-10-22 | Tampering | a measured wording leaking into the live prompt | high | mitigate | BookingSectionWording bound only through ScratchWorld::instance and unset on close; the constants are unchanged; Task 2 asserts the binding is gone and a prompt built afterwards holds the shipped text (10-06) | closed |
 | T-10-23 | Tampering | a variant recording replayed by the gate | medium | mitigate | the gate reads only WalkRecording::AS_BUILT rows (10-05); Task 2 asserts a variant row alone leaves the walk unrecorded (10-06) | closed |
-| T-10-24 | Tampering | a half-made recording kept after a provider failure | medium | mitigate | the decorators note failures on the tape and the command stores no row for that walk; Task 2's Jev-failure case (10-06) | closed |
+| T-10-24 | Tampering | a half-made recording kept after a provider failure | medium | mitigate | the decorators note failures on the tape and the command stores no row for that walk; Task 2's Jev-failure case (10-06) Re-verified 2026-12-14 after WR-01 (fb9b95a): a front desk crash during a recording is noted as a recording failure, so walks:record stores no row; WalksRecordCommandTest WR-01 case. | closed |
 | T-10-SC | Tampering | npm/pip/cargo installs | high | accept | This plan installs no package (10-RESEARCH Package Legitimacy Audit: none) (10-06) | closed |
 | T-10-25 | Information disclosure | real customer data in a walk file or fixture | medium | mitigate | Dana Whitfield and the 555-01xx numbers are fictional; persona carries no phone; the fixture is made with the suite's scripted fakes; the plain-file case scans dana.md (10-07) | closed |
 | T-10-26 | Tampering | a placeholder fixture mistaken for Ian's measured recording | medium | mitigate | source "placeholder" and a note field; the report (10-09) flags placeholders; Ian's --export replaces the file (10-07) | closed |
@@ -147,6 +147,7 @@ Built from the `<threat_model>` blocks of plans 10-01 to 10-12 (authored at plan
 | Audit Date | Threats Total | Closed | Open | Run By |
 |------------|---------------|--------|------|--------|
 | 2026-12-10 | 58 | 58 | 0 | secure-phase (orchestrator, ASVS L1 grep-depth; auditor not needed per short-circuit rule) |
+| 2026-12-14 | 58 | 58 | 0 | secure-phase re-run at verify:post after review fixes WR-01, WR-03, WR-04; T-10-04, T-10-10, T-10-19, T-10-24 re-checked and strengthened; fix tests green (112); ASVS L1, short-circuit |
 
 ---
 
@@ -157,4 +158,12 @@ Built from the `<threat_model>` blocks of plans 10-01 to 10-12 (authored at plan
 - [x] `threats_open: 0` confirmed
 - [x] `status: verified` set in frontmatter
 
-**Approval:** verified 2026-12-10
+**Approval:** verified 2026-12-10; re-verified 2026-12-14
+
+## Security Audit 2026-12-14
+
+| Metric | Count |
+|---|---|
+| Threats found | 58 |
+| Closed | 58 |
+| Open | 0 |
