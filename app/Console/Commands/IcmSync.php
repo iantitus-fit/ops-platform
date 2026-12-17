@@ -30,6 +30,10 @@ class IcmSync extends Command
             $this->warn($notice);
         }
 
+        foreach ($result->staleNotes as $staleNote) {
+            $this->warn($staleNote);
+        }
+
         if ($result->outcome === SyncOutcome::Busy) {
             $this->error($result->message);
 
@@ -39,7 +43,7 @@ class IcmSync extends Command
         if ($result->outcome === SyncOutcome::Rejected) {
             $this->error($result->message);
 
-            foreach ($result->errors as $error) {
+            foreach ($result->changelogErrors ?: $result->errors as $error) {
                 $this->error($error);
             }
 

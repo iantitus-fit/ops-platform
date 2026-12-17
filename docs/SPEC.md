@@ -86,8 +86,8 @@ channels write at once.
    the fix, in plain words an owner can act on.
 4. Fingerprint the candidate version (content hash, plus the git commit if the
    folder is a repo).
-5. Walk-test the candidate (from Sprint 2): run every scripted customer in
-   `tests/` against it.
+5. Walk-test the candidate: run every scripted customer in
+   `tests/` against it. Each walk replays Ian's recording of the conversation, and a walk with no recording, or one that fails a check, keeps the previous version live.
 6. Activate only if steps 3 and 5 pass. Otherwise the previous version stays
    live and the owner gets a plain message saying what broke. Every attempt,
    pass or fail, is appended to the folder's `changelog.md`.
@@ -192,7 +192,7 @@ index is rebuilt from the files on sync, never edited directly.
 ├── agents/              type: agent (Sprint 1)
 ├── automations/         type: automation (Sprint 5)
 ├── connectors/          type: connector (checked from Phase 4: slot, owns, reads)
-├── tests/               type: walk_test (Sprint 2)
+├── tests/               type: walk_test
 ├── rooms/
 │   └── <room>/
 │       └── CONTEXT.md   type: room (the room's contract)
@@ -224,7 +224,7 @@ Every file has exactly one owner: a room or the house (D-11). This is the map; t
 | `rules/sending.md` | front desk | team (reads `owner_alert`) |
 | `rules/replies.md` | front desk | team (reads `owner_name`) |
 | `rules/triage.md` | front desk | |
-| `agents/*.md` | the room the agent serves (`agents/front-desk.md`: front desk) | team (reads `escalate_to` in `agents/front-desk.md`) |
+| `agents/*.md` | the room the agent serves (`agents/front-desk.md`: front desk) | team (meant to read `escalate_to` in `agents/front-desk.md`; nothing reads it yet, parked with the Owner Loop, backlog 999.5) |
 | `connectors/*.md` | the room whose slot the file fills (the text channel's: front desk; Google Business Profile's: its room) | |
 | `rooms/*/CONTEXT.md` | the room whose folder it is | |
 | `rooms/content_generation/brief.md` | content generation | |

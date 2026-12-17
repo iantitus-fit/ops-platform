@@ -204,7 +204,7 @@ it('still sends the holding reply when the draft is held because the safety chec
 
     frontDeskCustomerTexts();
     scriptFrontDeskReplies(['reply' => 'We are open until 5 pm today.', 'label' => 'faq_answer']);
-    fakeClassifier()->answer('faq', 0.84);
+    fakeClassifier()->answer('faq', 0.69);
     runQueuedFrontDeskJobs();
 
     expect(holdingReplyMessages())->toHaveCount(1)

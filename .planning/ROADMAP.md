@@ -35,7 +35,7 @@ Full details: [milestones/v1.0-ROADMAP.md](milestones/v1.0-ROADMAP.md)
 - [x] **Phase 7: The Spine and Leads** - Every new lead opens a project in the business's own word, and the leads room joins at the standard (completed 2026-11-01)
 - [x] **Phase 8: Schedule and Booking** - A customer books a time from a link, and the owner sees it and is told about it (completed 2026-11-12)
 - [x] **Phase 9: Owner Intelligence** - Minutes to booked, today's schedule and the nightly rebuild can be read, and `gate:export` reports only what went out (completed 2026-11-18)
-- [ ] **Phase 10: Walk Tests and the Gate** - No folder change goes live until scripted customers have walked through it, and Dana books end to end
+- [x] **Phase 10: Walk Tests and the Gate** - No folder change goes live until scripted customers have walked through it, and Dana books end to end (completed 2026-12-14)
 - [ ] **Phase 11: Phone Design Pass** - Every owner-facing screen works on a phone, including the dashboard, the Needs you card and the Business Folder page
 - [ ] **Phase 12: Tour Deploy** - A staging instance shows the fictional example business behind an invite-only login
 
@@ -384,7 +384,41 @@ Plans:
   3. When validation and every walk test pass, the candidate goes live as before.
   4. "Dana end to end" passes: a scripted customer texts in, answers the intake questions, picks a time and is booked, with the owner alerted, the card and records updated, and a reminder queued. It passes as a walk test and as a feature test.
 
-**Plans**: TBD
+**Plans**: 12/12 plans complete (build), then Ian's live recording and decision (D-28, 2026-12-10), then 10-12, the follow-up approved-values plan (D-17 step 4); the phase closes only after 10-12
+
+Plans:
+**Wave 1**
+- [x] 10-02-PLAN.md — Walk files typed, validated in plain words (D-10 time needs a start) and compiled into the candidate (WALK-01, D-09, D-10)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [x] 10-01-PLAN.md — Booking confirmations and reminders leave the reply cap; a cap pause still refuses a reminder; map card in the same commit (D-20, D-21)
+- [x] 10-03-PLAN.md — The walk's world of its own (scratch SQLite) and the replay seams: recorded replies and Jev's raw scores under today's bars, frozen clock, fail closed (D-01, D-02, D-07, D-27)
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [x] 10-04-PLAN.md — The books step, every D-09 check with plain failure words, the script hash and the candidate fingerprint (D-04, D-05, D-09)
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [x] 10-05-PLAN.md — The gate in the sync: recordings table, owner and Ian forms, stale, unrecorded and needs-new-recording lines, changelog, agent card re-cited with FolderSync, BLUEPRINT (WALK-02, D-04 to D-06, D-11, D-27)
+
+**Wave 5** *(blocked on Wave 4 completion)*
+- [x] 10-06-PLAN.md — walks:record with recording decorators, re-record in place, Booking wording variants as data, export to fixtures (D-03, D-06, D-18)
+- [x] 10-11-PLAN.md — The walk lines on the Business Folder page and in the notification (escaped, no command, stale shown as a pass), Ian's form and stale notes on the console, SPEC and the example guides (WALK-02, D-04, D-05, D-11; split from 10-05)
+
+**Wave 6** *(blocked on Wave 5 completion)*
+- [x] 10-07-PLAN.md — Dana end to end as a feature test and a walk test from one file; walk files stripped from test copies (WALK-03, D-08, T1)
+
+**Wave 7** *(blocked on Wave 6 completion)*
+- [x] 10-08-PLAN.md — The rest of the example walk set with placeholder fixtures, weekday-proof and judged by today's bars in CI (D-12, D-19)
+
+**Wave 8** *(blocked on Wave 7 completion)*
+- [x] 10-09-PLAN.md — The calibration set and walks:report: both sides per movable bar, D-13's stop, the Booking wording block; walks:record --calibration (D-13 to D-19)
+
+**Wave 9** *(blocked on Wave 8 completion)*
+- [x] 10-10-PLAN.md — Browser test for the walk lines (desktop and 375 px, contrast exempt for Phase 11), Ian's step in docs/SETUP.md, the STATE.md closing condition checked (recorded at plan time), map sentences, D-22 to D-26 verified (WALK-01, WALK-02, D-17)
+
+**Wave 10** *(blocked on Wave 9 completion and Ian's D-28 decision)*
+- [x] 10-12-PLAN.md — D-28 written test-first: the approved bars, the two triage rewords and Ian's live recording committed together; D-14 and D-19 proven by replay in CI; ledger closed (WALK-02, WALK-03, D-17 step 4, D-28)
+
 **UI hint**: yes
 
 **Planning notes** (settle these in discuss-phase):
@@ -418,6 +452,7 @@ Plans:
 - Inputs from Phase 8 UAT check 7: the owner-screen VoiceOver walk (already success criterion 6); the Schedule table scrolls sideways at a normal laptop window width with the What column squeezed; the automatic-texts timeline badges show the raw type value (`automatic_texts_turned_on`, as D-46 specifies) while other entries show a plain label. The last two are on the todo too. Affects: operations, team, safety and compliance.
 - Consider showing on-the-hour times as "9 AM" on the booking page, so VoiceOver says "nine A M": Phase 8 UAT check 2 found VoiceOver in Chrome reads "9:00" as "nine zero zero" whatever the space character, with Read numbers as set to Words ([08-UAT.md](phases/08-schedule-and-booking/08-UAT.md) G-08-2, closed with no code change). It is a wording change touching the time format, label-in-name (WCAG 2.5.3, since the visible time and the spoken name must match) and the `{time}` in the confirmation and reminder texts, so Ian decides it here. Affects: customer communication, operations, safety and compliance.
 - Inputs from Phase 9 UAT test 1 for the owner-screen VoiceOver walk (success criterion 6), both found on the contact screen and older than Phase 9, recorded and not fixed (Ian, 2026-11-18, [09-UAT.md](phases/09-owner-intelligence/09-UAT.md)): VoiceOver in Chrome reads the contact's Phone value as one whole number ("thirteen billion..."), the raw-phone finding from Phase 7 UAT seen again; and it announces "empty term" before every label and value pair on the contact screen. Affects: safety and compliance, customer communication, sales, team, operations.
+- The inline `style="color: #dc2626"` on refusal, warning and error lines fails WCAG 2.2 AA contrast (below 4.5:1) on Filament's dark section background, because the panel does not turn dark mode off. It is in three views, seven uses: `resources/views/filament/pages/business-folder.blade.php` (3: the sync refusal list, the alert warning and the offer warnings), `resources/views/livewire/dev-chat.blade.php` (2) and `resources/views/livewire/conversation-thread.blade.php` (2). It is a must-fix under the AA rule, not a look item, and Phase 10's walk failure lines inherit it until then. Success criterion 6's automated accessibility check runs in both light and dark mode, so it catches this. Source: [10-UI-SPEC.md](phases/10-walk-tests-and-the-gate/10-UI-SPEC.md), Out of scope (Ian, 2026-11-21). Affects: team, safety and compliance.
 
 ### Phase 12: Tour Deploy
 
@@ -441,6 +476,8 @@ Plans:
   - Dev chat shows the stored copy of each text, so a booking link sent through the front desk shows `/book/[link]` and cannot be clicked. That is D-12 working. A visitor needs a way to open the link that was sent, settled without storing working links (Phase 8 UAT check 4). Affects: customer communication, connectors and data, safety and compliance.
 - What "/" shows instead of the stock page: a redirect to `/admin` or a plain page (Ian, 2026-10-16).
 - Deploy notes carry in from PROJECT.md: restart the worker after any `.env` or key change.
+- Before the first sync on any new instance, run `walks:record` for each business, or every walk refuses as unrecorded ([Phase 10 context](phases/10-walk-tests-and-the-gate/10-CONTEXT.md) D-05, D-06, D-26). Affects: knowledge, operations, safety and compliance.
+- Check as a first-deploy step that the deployed host has the `pdo_sqlite` PHP extension. Each walk runs in an in-memory SQLite database ([10-03 plan](phases/10-walk-tests-and-the-gate/10-03-PLAN.md) A3); without it every walk refuses with "stopped with an error" and no client's change can go live. Affects: operations, safety and compliance.
 - The real-client items stay on the before-first-client list: ZDR routes, consent wording, A2P and Twilio go-live, the attorney list, continuous deployment with its smoke check, recovery from disaster and performance budgets in CI (Ian, 2026-11-08). DEPL-01 is unchanged.
 
 ## Progress
@@ -456,7 +493,7 @@ Phases execute in numeric order: 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 �
 | 7. The Spine and Leads | 9/9 | Complete    | 2026-11-01 |
 | 8. Schedule and Booking | 26/26 | Complete    | 2026-11-12 |
 | 9. Owner Intelligence | 6/6 | Complete    | 2026-11-18 |
-| 10. Walk Tests and the Gate | 0/TBD | Not started | - |
+| 10. Walk Tests and the Gate | 12/12 | Complete    | 2026-12-14 |
 | 11. Phone Design Pass | 0/TBD | Not started | - |
 | 12. Tour Deploy | 0/TBD | Not started | - |
 

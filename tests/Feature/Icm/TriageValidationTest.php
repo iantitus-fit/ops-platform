@@ -16,7 +16,7 @@ dataset('broken triage files', [
     'the same intent twice' => ['rules/triage.md', TRIAGE_FAQ_INTENT, TRIAGE_FAQ_INTENT.TRIAGE_FAQ_INTENT, 'rules/triage.md: intents has more than one entry with key faq'],
     'no asks_for_person question' => ['rules/triage.md', "  asks_for_person: \"Is `customer_message` asking to talk with a real person instead of the assistant?\"\n", '', 'rules/triage.md: questions asks_for_person is missing, and it is required'],
     'a question the send rule does not use' => ['rules/triage.md', "instead of the assistant?\"\n---", "instead of the assistant?\"\n  urgency: \"Is it urgent?\"\n---", 'rules/triage.md: questions has urgency, which the send rule does not use; use price, promise, discount, complaint, life_safety, asks_for_person'],
-    'sendable written as yes' => ['rules/triage.md', "means: \"Wants to book, move or confirm a visit\"\n    sendable: true", "means: \"Wants to book, move or confirm a visit\"\n    sendable: yes", 'rules/triage.md: intents item 2: sendable must be true or false (you wrote yes)'],
+    'sendable written as yes' => ['rules/triage.md', "means: \"Wants to book, move or confirm a visit, or asks for the booking link\"\n    sendable: true", "means: \"Wants to book, move or confirm a visit, or asks for the booking link\"\n    sendable: yes", 'rules/triage.md: intents item 2: sendable must be true or false (you wrote yes)'],
 ]);
 
 it('rejects a triage file that would loosen the safety check and keeps nothing live', function (string $file, string $search, string $replace, string $line) {

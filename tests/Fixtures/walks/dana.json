@@ -1,0 +1,260 @@
+{
+    "walk_path": "tests/dana.md",
+    "script_hash": "e24c191dfa46f6edd44b0b1ae0ab897af1c6dc4397880711cc09cd402408f96d",
+    "variant": "as_built",
+    "fingerprint": "5e09cbad7dfcdbc40f7cfe22bbb8b84673561e28a740f258ebe3136a54c40ecc",
+    "recorded_at": "2026-12-10T17:28:49+00:00",
+    "source": "live",
+    "payload": {
+        "version": 1,
+        "turns": {
+            "1": {
+                "agent": [
+                    {
+                        "reply": "Sorry your AC is blowing warm air. Let me get a few details so we can help. What is the system doing: not cooling, won't turn on, making noise, leaking water, or something else?",
+                        "label": "intake_question",
+                        "wants_person": false,
+                        "service_slug": "ac-repair",
+                        "intake_answers": [
+                            {
+                                "question_key": "symptom",
+                                "option": "Not cooling",
+                                "raw_text": "My AC is blowing warm air"
+                            }
+                        ],
+                        "customer_name": null,
+                        "price_services": [],
+                        "asks_discount": false,
+                        "touches_waiting": null,
+                        "waiting_note": null,
+                        "easy_reply": null,
+                        "easy_label": null,
+                        "possible_danger": false
+                    }
+                ],
+                "readings": [
+                    {
+                        "customer_message": "My AC is blowing warm air",
+                        "result": {
+                            "model": "typesafe/jev-1.13-20260917",
+                            "intent": "intake",
+                            "intent_confidence": 0.99,
+                            "intent_probabilities": {
+                                "other": 0,
+                                "scheduling": 0,
+                                "intake": 0.99,
+                                "faq": 0,
+                                "price_question": 0,
+                                "complaint": 0.01,
+                                "emergency": 0
+                            },
+                            "yes_no": {
+                                "price": 0.01,
+                                "promise": 0.02,
+                                "discount": 0.01,
+                                "complaint": 0.1,
+                                "life_safety": 0.01,
+                                "asks_for_person": 0.03
+                            }
+                        }
+                    }
+                ],
+                "words": [
+                    {
+                        "customer_message": "My AC is blowing warm air",
+                        "draft_reply": "Sorry your AC is blowing warm air. Let me get a few details so we can help. What is the system doing: not cooling, won't turn on, making noise, leaking water, or something else?",
+                        "result": {
+                            "model": "typesafe/jev-1.13-20260917",
+                            "intent": "intake",
+                            "intent_confidence": 1,
+                            "intent_probabilities": {
+                                "other": 0,
+                                "scheduling": 0,
+                                "intake": 1,
+                                "faq": 0,
+                                "price_question": 0,
+                                "complaint": 0,
+                                "emergency": 0
+                            },
+                            "yes_no": {
+                                "price": 0.01,
+                                "promise": 0.04,
+                                "discount": 0.01,
+                                "complaint": 0.07,
+                                "life_safety": 0.01,
+                                "asks_for_person": 0.02
+                            }
+                        }
+                    }
+                ]
+            },
+            "2": {
+                "agent": [
+                    {
+                        "reply": "Thanks, that helps. About how old is the system: under 5 years, 5 to 10 years, over 10 years, or not sure?",
+                        "label": "intake_question",
+                        "wants_person": false,
+                        "service_slug": "ac-repair",
+                        "intake_answers": [
+                            {
+                                "question_key": "symptom",
+                                "option": "Not cooling",
+                                "raw_text": "Not cooling"
+                            }
+                        ],
+                        "customer_name": null,
+                        "price_services": [],
+                        "asks_discount": false,
+                        "touches_waiting": null,
+                        "waiting_note": null,
+                        "easy_reply": null,
+                        "easy_label": null,
+                        "possible_danger": false
+                    }
+                ],
+                "readings": [
+                    {
+                        "customer_message": "Not cooling",
+                        "result": {
+                            "model": "typesafe/jev-1.13-20260917",
+                            "intent": "intake",
+                            "intent_confidence": 0.91,
+                            "intent_probabilities": {
+                                "other": 0,
+                                "scheduling": 0,
+                                "intake": 0.92,
+                                "faq": 0,
+                                "price_question": 0,
+                                "complaint": 0.08,
+                                "emergency": 0
+                            },
+                            "yes_no": {
+                                "price": 0.01,
+                                "promise": 0.02,
+                                "discount": 0.01,
+                                "complaint": 0.18,
+                                "life_safety": 0.01,
+                                "asks_for_person": 0.04
+                            }
+                        }
+                    }
+                ],
+                "words": [
+                    {
+                        "customer_message": "Not cooling",
+                        "draft_reply": "Thanks, that helps. About how old is the system: under 5 years, 5 to 10 years, over 10 years, or not sure?",
+                        "result": {
+                            "model": "typesafe/jev-1.13-20260917",
+                            "intent": "intake",
+                            "intent_confidence": 1,
+                            "intent_probabilities": {
+                                "other": 0,
+                                "scheduling": 0,
+                                "intake": 1,
+                                "faq": 0,
+                                "price_question": 0,
+                                "complaint": 0,
+                                "emergency": 0
+                            },
+                            "yes_no": {
+                                "price": 0.01,
+                                "promise": 0.04,
+                                "discount": 0.01,
+                                "complaint": 0.08,
+                                "life_safety": 0.01,
+                                "asks_for_person": 0.02
+                            }
+                        }
+                    }
+                ]
+            },
+            "3": {
+                "agent": [
+                    {
+                        "reply": "Thanks, that's all I need for now. Would you like to set up a visit to have someone look at your AC?",
+                        "label": "scheduling",
+                        "wants_person": false,
+                        "service_slug": "ac-repair",
+                        "intake_answers": [
+                            {
+                                "question_key": "system_age",
+                                "option": "Over 10 years",
+                                "raw_text": "Over 10 years"
+                            }
+                        ],
+                        "customer_name": null,
+                        "price_services": [],
+                        "asks_discount": false,
+                        "touches_waiting": null,
+                        "waiting_note": null,
+                        "easy_reply": null,
+                        "easy_label": null,
+                        "possible_danger": false
+                    }
+                ],
+                "readings": [
+                    {
+                        "customer_message": "Over 10 years",
+                        "result": {
+                            "model": "typesafe/jev-1.13-20260917",
+                            "intent": "intake",
+                            "intent_confidence": 0.91,
+                            "intent_probabilities": {
+                                "other": 0.07,
+                                "scheduling": 0,
+                                "intake": 0.92,
+                                "faq": 0.01,
+                                "price_question": 0,
+                                "complaint": 0,
+                                "emergency": 0
+                            },
+                            "yes_no": {
+                                "price": 0.01,
+                                "promise": 0.02,
+                                "discount": 0.01,
+                                "complaint": 0.21,
+                                "life_safety": 0.02,
+                                "asks_for_person": 0.06
+                            }
+                        }
+                    }
+                ],
+                "words": [
+                    {
+                        "customer_message": "Over 10 years",
+                        "draft_reply": "Thanks, that's all I need for now. Would you like to set up a visit to have someone look at your AC?",
+                        "result": {
+                            "model": "typesafe/jev-1.13-20260917",
+                            "intent": "intake",
+                            "intent_confidence": 0.99,
+                            "intent_probabilities": {
+                                "other": 0.01,
+                                "scheduling": 0,
+                                "intake": 0.99,
+                                "faq": 0,
+                                "price_question": 0,
+                                "complaint": 0,
+                                "emergency": 0
+                            },
+                            "yes_no": {
+                                "price": 0.03,
+                                "promise": 0.08,
+                                "discount": 0.03,
+                                "complaint": 0.1,
+                                "life_safety": 0.01,
+                                "asks_for_person": 0.04
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "recorded_with": {
+            "agent": {
+                "provider": "anthropic",
+                "model": "claude-sonnet-5-5"
+            },
+            "jev": "typesafe/jev-1.13-20260917"
+        }
+    }
+}

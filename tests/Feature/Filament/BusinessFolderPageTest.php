@@ -15,6 +15,8 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Livewire\Livewire;
 
+require_once __DIR__.'/../Walks/WalkHelpers.php';
+
 beforeEach(function () {
     $this->actingAs(User::factory()->create());
 });
@@ -358,4 +360,71 @@ it('still lets the folder go live while the forgotten-offer warning shows (D-16)
 
     $page->assertNotified("Live as {$label} (".exampleFolderFileCount().' files)')
         ->assertSee(BUSINESS_FOLDER_STALE_OFFER_WARNING);
+});
+
+it('lists an unrecorded walk under the last sync with no command (D-05, D-11)', function () {
+    $version = activateExampleFolder();
+    layWalk('tests/price.md', pricingWalkText());
+
+    $page = Livewire::test(BusinessFolder::class)->callAction('syncNow');
+
+    $notifications = new Notifications;
+    $notifications->mount();
+    $sent = $notifications->notifications->sole();
+
+    expect($sent->getTitle())->toBe("Rejected. {$version->label()} stays live.")
+        ->and($sent->getStatus())->toBe('danger')
+        ->and($sent->getBody())->toContain('this walk has no recording yet')
+        ->not->toContain('walks:record');
+
+    $page->assertSee("tests/price.md: this walk has no recording yet. Recording it is Ian's step. {$version->label()} stays live.")
+        ->assertDontSee('walks:record');
+
+    expect(IcmVersion::query()->where('status', VersionStatus::Active->value)->sole()->id)->toBe($version->id);
+});
+
+it('escapes a walk line on the page and in the notification (T-10-39)', function () {
+    activateExampleFolder();
+    seedRecording(layWalk('tests/price.md', pricingWalkText()), pricingWalkTape());
+    breakFile('business/services/ac-repair.md', fn (string $text) => preg_replace(
+        ['/^name: AC repair$/m', '/^price_policy: .*$/m', '/^price_cents: .*\n/m', '/^price_sentences:\n  - sentence: .*\n/m'],
+        ['name: AC <i>sneaky</i> repair', 'price_policy: none', '', ''],
+        $text,
+    ));
+
+    $page = Livewire::test(BusinessFolder::class)->callAction('syncNow');
+
+    $notifications = new Notifications;
+    $notifications->mount();
+    $body = $notifications->notifications->map(fn (Notification $notification) => $notification->getBody())->implode(' ');
+
+    expect($body)->toContain('the reply did not carry the price sentence for AC &lt;i&gt;sneaky&lt;/i&gt; repair')
+        ->not->toContain('<i>sneaky</i>');
+
+    $page->assertSee('the reply did not carry the price sentence for AC &lt;i&gt;sneaky&lt;/i&gt; repair', false)
+        ->assertDontSeeHtml('<i>sneaky</i>');
+});
+
+it('shows a stale walk exactly as a passing sync (D-04, rulings 1 and 4)', function () {
+    $previous = activateExampleFolder();
+    seedRecording(layWalk('tests/price.md', pricingWalkText()), pricingWalkTape(), str_repeat('0', 64));
+
+    $page = Livewire::test(BusinessFolder::class)->callAction('syncNow');
+
+    $live = IcmVersion::query()->where('status', VersionStatus::Active->value)->sole();
+
+    $notifications = new Notifications;
+    $notifications->mount();
+    $sent = $notifications->notifications->sole();
+
+    expect($live->id)->not->toBe($previous->id)
+        ->and($previous->fresh()->status)->toBe(VersionStatus::Superseded)
+        ->and($sent->getTitle())->toBe('Live as '.$live->label().' ('.(exampleFolderFileCount() + 1).' files)')
+        ->and($sent->getStatus())->toBe('success')
+        ->and($sent->getBody())->toBeNull();
+
+    $page->assertSee('Live')
+        ->assertDontSee('stale')
+        ->assertDontSee('walks:record')
+        ->assertDontSee('Rejected');
 });

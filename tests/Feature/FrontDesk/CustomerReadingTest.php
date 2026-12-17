@@ -526,9 +526,9 @@ it('holds the model\'s words as classifier_failed when the reading failed, and s
         ->and(Message::query()->where('kind', MessageKind::HoldingReply->value)->count())->toBe(1);
 });
 
-it('holds the model\'s words when the reading is unsure about a person, and does not hand off', function () {
+it('holds the model\'s words when the reading is unsure about a person, and does not hand off (reading 0.7, over the 0.6 floor of 10 D-28)', function () {
     customerReadingDanaTexts('Honestly I\'d rather sort this out with Mike directly.');
-    fakeClassifier()->answerReading('faq', 0.95, ['asks_for_person' => 0.5]);
+    fakeClassifier()->answerReading('faq', 0.95, ['asks_for_person' => 0.7]);
     scriptFrontDeskReplies(['reply' => 'Thanks, what is the system doing?', 'label' => 'intake_question']);
 
     runQueuedFrontDeskJobs();

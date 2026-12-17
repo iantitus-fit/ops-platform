@@ -43,20 +43,20 @@ return [
     | deliberately strict: a wrong hold costs the owner a tap, a wrong send
     | costs a customer.
     |
-    | intent_min_confidence (D-45): the intent counts as sendable only when it
-    | is marked sendable in rules/triage.md and Jev's confidence is at least this.
+    | intent_min_confidence (D-45, 10 D-28): the intent counts as sendable only
+    | when it is marked sendable in rules/triage.md and Jev's confidence is at
+    | least this.
     |
-    | gate_check_max_yes (D-45): now only the point above which asks_for_person
-    | counts as unsure. It keeps its old name so verdicts stored before D-56
-    | read the same.
+    | gate_check_max_yes (D-45, 10 D-16, 10 D-28): now only the point above which
+    | asks_for_person counts as unsure. It keeps its old name so verdicts stored
+    | before D-56 read the same.
     |
     | price_max_yes, promise_max_yes, discount_max_yes, complaint_max_yes
-    | (D-45, D-56): each of price, promise, discount and complaint is a clear
-    | "no" only when Jev's chance of "yes" is at or under its own bar. Anything
-    | higher holds. Price and discount keep D-45's strict 0.075. Promise and
-    | complaint use 0.15, the reading of D-03's 0.85 as P(no) >= 0.85 that
-    | RESEARCH OQ-1 named, because on the live run Jev scored a plain intake
-    | question at promise 0.09.
+    | (D-45, D-56, 10 D-28): each of these is a clear "no" only when Jev's chance
+    | of "yes" is at or under its own bar. Price and discount keep D-45's strict
+    | 0.075. Ian approved promise, complaint, the unsure floor and intent from one
+    | live recording where every risky text held and every plain one sent (10 D-28);
+    | revisit once owner overrules give labeled examples.
     |
     | life_safety_min_yes (D-46): a chance of "yes" above this triggers the
     | safety line, because when unsure the safe move is to send it.
@@ -69,12 +69,12 @@ return [
     */
 
     'classifier' => [
-        'intent_min_confidence' => 0.85,
-        'gate_check_max_yes' => 0.075,
+        'intent_min_confidence' => 0.7,
+        'gate_check_max_yes' => 0.6,
         'price_max_yes' => 0.075,
-        'promise_max_yes' => 0.15,
+        'promise_max_yes' => 0.5,
         'discount_max_yes' => 0.075,
-        'complaint_max_yes' => 0.15,
+        'complaint_max_yes' => 0.3,
         'life_safety_min_yes' => 0.075,
         'asks_for_person_min_yes' => 0.85,
     ],

@@ -8,6 +8,9 @@ use App\Enums\VersionStatus;
 use App\Events\CustomerRecordChanged;
 use App\Events\ScheduleChanged;
 use App\Icm\Exceptions\NoActiveVersion;
+use App\Icm\Walks\WalkCandidate;
+use App\Icm\Walks\WalkGate;
+use App\Icm\Walks\WalkGateResult;
 use App\Models\Activity;
 use App\Models\IcmVersion;
 use App\Rooms\RoomRegistry;
@@ -89,6 +92,12 @@ class FolderSync
             ), $folder, $report);
         }
 
+        $walks = $this->walks($compiledFiles->all(), $active);
+
+        if ($walks->refused()) {
+            return $this->rejectedByWalks($folder, $report, $walks, $fileCount, $fingerprint, $active, $root);
+        }
+
         $version = DB::transaction(function () use ($compiledFiles, $fileCount, $fingerprint, $folder, $root) {
             IcmVersion::query()
                 ->where('status', VersionStatus::Active->value)
@@ -118,6 +127,7 @@ class FolderSync
             $folder->notices,
             $fileCount,
             "Live as {$version->label()} ({$fileCount} files)",
+            staleNotes: $walks->staleNotes(),
         ), $folder, $report);
     }
 
@@ -221,6 +231,8 @@ class FolderSync
                 [...$result->notices, "changelog.md could not be updated: {$exception->getMessage()}"],
                 $result->fileCount,
                 $result->message,
+                $result->changelogErrors,
+                $result->staleNotes,
             );
         }
 
@@ -278,7 +290,7 @@ class FolderSync
      */
     private function compile(array $files): array
     {
-        $compiled = ['files' => [], 'index' => ['service' => [], 'knowledge' => [], 'agent' => [], 'offer' => [], 'room' => [], 'connector' => []]];
+        $compiled = ['files' => [], 'index' => ['service' => [], 'knowledge' => [], 'agent' => [], 'offer' => [], 'room' => [], 'connector' => [], 'walk_test' => []]];
 
         foreach ($files as $file) {
             $compiled['files'][$file->path] = [
@@ -301,6 +313,7 @@ class FolderSync
                 'agent' => $compiled['index']['agent'][$file->frontMatter['channel'] ?? $file->path] = $file->path,
                 'room' => preg_match(Loader::ROOM_CONTRACT, $file->path, $room) === 1 ? $compiled['index']['room'][$room[1]] = $file->path : null,
                 'connector' => $compiled['index']['connector'][] = $file->path,
+                'walk_test' => $compiled['index']['walk_test'][] = $file->path,
                 null => null,
                 default => $compiled['index'][$file->type] = $file->path,
             };
@@ -321,5 +334,82 @@ class FolderSync
         $result = Process::path($root)->run(['git', 'rev-parse', 'HEAD']);
 
         return $result->successful() ? trim($result->output()) : null;
+    }
+
+    /**
+     * Replay every walk of the candidate against it, before anything is activated (10 WALK-02). The candidate is compiled
+     * here for the walks to read; the copy that is stored is still compiled inside the activation transaction.
+     *
+     * @param  list<IcmFile>  $files  Already sorted by path.
+     */
+    private function walks(array $files, ?IcmVersion $active): WalkGateResult
+    {
+        return app(WalkGate::class)->run($this->compile($files), $active);
+    }
+
+    /**
+     * Store the candidate as a rejected version because a walk failed, had no recording, needs a new one or stopped with an
+     * error, and leave the live version alone. It mirrors reject(): the stored errors and the sync's errors are the owner's
+     * lines, which the Business Folder page and the Sync Now notification already print, and changelog.md gets Ian's lines
+     * and the stale notes.
+     */
+    private function rejectedByWalks(LoadedFolder $folder, ValidationReport $report, WalkGateResult $walks, int $fileCount, string $fingerprint, ?IcmVersion $active, string $root): SyncResult
+    {
+        $lines = $walks->ownerLines($active?->label());
+
+        $rejected = IcmVersion::create([
+            'fingerprint' => $fingerprint,
+            'git_sha' => $this->gitSha($root),
+            'compiled' => null,
+            'errors' => $lines,
+            'notices' => $folder->notices,
+            'file_count' => $fileCount,
+            'status' => VersionStatus::Rejected,
+            'last_checked_at' => now(),
+            'last_result' => SyncOutcome::Rejected,
+        ]);
+
+        $message = $active === null ? 'Rejected. Nothing is live yet.' : "Rejected. {$active->label()} stays live.";
+
+        return $this->recorded(new SyncResult(
+            SyncOutcome::Rejected,
+            $rejected,
+            $lines,
+            $folder->notices,
+            $fileCount,
+            $message,
+            $walks->ianLines($active?->label()),
+            $walks->staleNotes(),
+        ), $folder, $report);
+    }
+
+    /**
+     * The folder as it is on disk, read for the walks and never made live: the same load, the same validation and room drop
+     * checks and the same compile as a sync, so a walk recorded against it is played against exactly what a sync would
+     * activate. It writes no version and runs no walk, and it does not take the sync lock.
+     */
+    public function candidateForWalks(): WalkCandidate
+    {
+        $folder = $this->loader->load(config('icm.path'));
+
+        $compiledFiles = collect($folder->files)
+            ->filter(fn (IcmFile $file) => in_array($file->kind, [IcmFileKind::Typed, IcmFileKind::Router], true))
+            ->sortBy('path', SORT_STRING)
+            ->values();
+
+        $active = IcmVersion::query()->where('status', VersionStatus::Active->value)->latest('id')->first();
+
+        $report = $this->validator->validate($folder);
+        $dropErrors = (new RoomDropChecks($this->rooms, new RoomChecks($this->rooms)))->errors($folder, $active);
+
+        if ($dropErrors !== []) {
+            $report = new ValidationReport([...$report->errors, ...$dropErrors]);
+        }
+
+        if ($report->hasErrors()) {
+            return new WalkCandidate(null, $report->lines(), $active);
+        }
+
+        return new WalkCandidate($this->compile($compiledFiles->all()), [], $active);
     }
 }

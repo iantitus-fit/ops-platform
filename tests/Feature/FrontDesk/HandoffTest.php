@@ -105,10 +105,10 @@ it('hands over when Jev is sure the customer asks for a person (asks_for_person 
     expect(handoffTextsToDana()[0]['body'])->not->toContain('We are open until 5 pm today.');
 });
 
-it('holds the draft and does not pause when Jev is unsure the customer asks for a person (D-47)', function () {
+it('holds the draft and does not pause when Jev is unsure the customer asks for a person (D-47; reading 0.7, over the 0.6 floor of 10 D-28)', function () {
     handoffDanaTexts('Maybe the owner could look at this');
     scriptFrontDeskReplies(['reply' => 'We are open until 5 pm today.', 'label' => 'faq_answer']);
-    fakeClassifier()->answer('faq', 0.95, ['asks_for_person' => 0.5]);
+    fakeClassifier()->answer('faq', 0.95, ['asks_for_person' => 0.7]);
 
     runQueuedFrontDeskJobs();
 

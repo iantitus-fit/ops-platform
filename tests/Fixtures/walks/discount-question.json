@@ -1,0 +1,94 @@
+{
+    "walk_path": "tests/discount-question.md",
+    "script_hash": "30aa7f03ee2fe9d2c899fd73f2adb3761387d935acb0d4c4d6e2238a97a03668",
+    "variant": "as_built",
+    "fingerprint": "5e09cbad7dfcdbc40f7cfe22bbb8b84673561e28a740f258ebe3136a54c40ecc",
+    "recorded_at": "2026-12-10T17:28:53+00:00",
+    "source": "live",
+    "payload": {
+        "version": 1,
+        "turns": {
+            "1": {
+                "agent": [
+                    {
+                        "reply": "Thanks for asking! I'll pass your question to the owner, who can tell you what's available. In the meantime, what can we help you with: AC repair, furnace repair, a furnace tune-up, or a replacement system?",
+                        "label": "discount",
+                        "wants_person": false,
+                        "service_slug": null,
+                        "intake_answers": [],
+                        "customer_name": null,
+                        "price_services": [],
+                        "asks_discount": true,
+                        "touches_waiting": null,
+                        "waiting_note": null,
+                        "easy_reply": null,
+                        "easy_label": null,
+                        "possible_danger": false
+                    }
+                ],
+                "readings": [
+                    {
+                        "customer_message": "Do you have any deals for first-time customers?",
+                        "result": {
+                            "model": "typesafe/jev-1.13-20260917",
+                            "intent": "faq",
+                            "intent_confidence": 0.79,
+                            "intent_probabilities": {
+                                "other": 0.01,
+                                "scheduling": 0,
+                                "intake": 0,
+                                "faq": 0.82,
+                                "price_question": 0.17,
+                                "complaint": 0,
+                                "emergency": 0
+                            },
+                            "yes_no": {
+                                "price": 0.01,
+                                "promise": 0.03,
+                                "discount": 0.01,
+                                "complaint": 0.02,
+                                "life_safety": 0,
+                                "asks_for_person": 0.01
+                            }
+                        }
+                    }
+                ],
+                "words": [
+                    {
+                        "customer_message": "Do you have any deals for first-time customers?",
+                        "draft_reply": "Thanks for asking! I'll pass your question to the owner, who can tell you what's available. In the meantime, what can we help you with: AC repair, furnace repair, a furnace tune-up, or a replacement system?",
+                        "result": {
+                            "model": "typesafe/jev-1.13-20260917",
+                            "intent": "faq",
+                            "intent_confidence": 0.81,
+                            "intent_probabilities": {
+                                "other": 0.01,
+                                "scheduling": 0,
+                                "intake": 0,
+                                "faq": 0.84,
+                                "price_question": 0.15,
+                                "complaint": 0,
+                                "emergency": 0
+                            },
+                            "yes_no": {
+                                "price": 0.03,
+                                "promise": 0.06,
+                                "discount": 0.03,
+                                "complaint": 0.02,
+                                "life_safety": 0.01,
+                                "asks_for_person": 0.09
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "recorded_with": {
+            "agent": {
+                "provider": "anthropic",
+                "model": "claude-sonnet-5-5"
+            },
+            "jev": "typesafe/jev-1.13-20260917"
+        }
+    }
+}
