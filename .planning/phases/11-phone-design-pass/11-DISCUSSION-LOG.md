@@ -48,6 +48,10 @@
 | Wait text | "Waiting 12 min"; "12 minutes ago" | "Waiting" + DurationText in full words; one formatter (D-14) |
 | Empty | Plain line; Line + count | Plain line only on success; error line on failure (D-15) |
 
+**Amendments (Ian, 2026-12-20, before the UI-SPEC):**
+- Exit rule (D-04): under both retention rules, an item leaves the list when a person sends a message, hands it back (`HandBackConversation`) or closes it (`CloseConversation`). The reason: a customer who opted out cannot be texted, so "until a person sends a message" alone would keep them in the list forever. `ReopenConversation` puts nothing back by itself. No new column.
+- Coverage (D-04, D-06, D-26): `OptedOutMessage` joins band 3 with `FrontDeskFailed` and gets the "Call ..." link. Research tables every `AlertReason` that `RaiseOwnerAlert` can raise with a conversation, `SafetyCheckMissing` included, saying whether the customer was left with no reply and which band it joins. The table comes back to Ian before planning if any reason is left out. D-06's last line is corrected: only alerts with no conversation (`SafetyCheckDown` when business-wide) are out by default.
+
 ---
 
 ## The card and the thread
