@@ -1,7 +1,8 @@
 ---
 phase: "11"
 slug: "phone-design-pass"
-status: draft
+status: approved
+reviewed_at: "2026-12-20"
 shadcn_initialized: false
 preset: none
 created: "2026-12-20"
@@ -354,34 +355,85 @@ Executors write this into the phase's UAT file; Ian runs it. VoiceOver on Ian's 
 
 ## UI Considerations
 
-Applicable state considerations resolved: 17 covered, 7 backstop (one of them deferred), 0 unresolved. Empty and error COPY is in the Copywriting Contract and is referenced here, not restated.
+Written by the ui-phase step 9.5 probe after the checker approved this file (2026-12-20). Twelve elements; Ian confirmed
+the detected kinds (the thread is a list, the Needs you card and the reply box are forms) and the resolutions below.
+**81 applicable considerations: 36 resolved (explicit), 17 resolved (backstop), 28 dismissed with a reason, 0 unresolved.**
+Empty and error COPY lives in the Copywriting Contract and is referenced here, not restated.
 
-| Category | Element(s) | Status | Resolution / Reason |
-|----------|------------|--------|---------------------|
-| empty | Needs you list | ✅ covered | "No one is waiting on you." only after a successful query that found nothing (P-07, D-15) |
-| error | Needs you list | ✅ covered | The query failing shows the error line, never the empty line; the rest of the dashboard stays up (P-07) |
-| loading | Needs you list | ✅ covered | `$isLazy = false`, so the list is in the first response a keyboard can reach; polls refresh in place (P-01) |
-| populated | Needs you list | ✅ covered | Four lines per item, band order then longest wait, no cap (P-02, CONTEXT D-06, D-13) |
-| zero-one-many | Needs you list | ✅ covered | One item, many items and a long list all render the same item; no cap, no pagination (D-13) |
-| long-text | List item: customer text | ✅ covered | Cut at 120 characters in PHP, escaped, hidden characters marked (P-05) |
-| long-text | List item: name, email | 🧪 backstop | A 60-character name and a 50-character unbroken email at 375 and 390 show no sideways scroll; browser test |
-| partial | List item: no name, no phone | ✅ covered | The email shows; with none of the three the item reads "A customer with no name or number" (proposed, "For Ian" 6) |
-| overflow | Dashboard, every table at 375 and 390 | ✅ covered | `stackedOnMobile()` on every table (P-41); page-width assertion per screen |
-| overflow | Schedule at 1280 | 🧪 backstop | What is at least 240 px wide, table does not scroll sideways (P-42); browser test at 1280 |
-| overflow | Business Folder paths | ✅ covered | `<wbr>` after each `/`, callout text wraps (P-31); browser test at 375 with the three `rooms/...` paths |
-| populated | Needs you card | ✅ covered | Parts and order in P-12 |
-| partial | Card: customer wrote again | ✅ covered | Callout, label, time and text in separate blocks (P-13) |
-| partial | Card: no draft but item waiting | ✅ covered | The compact "Needs you" section with the reason line (P-16) |
-| error | Failed send, failed owner Send | ✅ covered | Inline line and live region, no toast (P-20, Wording B) |
-| error | Field errors | ✅ covered | Under the field with `aria-invalid` and `aria-describedby` (P-21) |
-| loading | Thread, long thread | 🧪 backstop | 30 messages and "Show earlier messages"; a poll after loading more keeps the loaded count; browser test with the owner scrolled partway up |
-| overflow | Draft and reply box | 🧪 backstop | A 1,600-character text at 375 shows with no inner scroll (`scrollHeight <= clientHeight`) |
-| partial | Business Folder with no live version | ✅ covered | "No version is live yet. Click Sync Now." unchanged; Technical details shows nothing it has no data for |
-| populated | Technical details | ✅ covered | Closed by default, same for every account (P-32) |
-| accessibility | Every owner screen, light and dark | ✅ covered | The contract above; contrast must-fix in P-44 and P-46 |
-| accessibility | VoiceOver and keyboard | 🧪 backstop | The UAT walk script; automated checks catch only part of WCAG |
-| dark mode | Callouts, badges, field errors | 🧪 backstop | Filament colors follow the mode; axe in dark mode confirms each badge pair (P-04 fallback) |
-| look only | Spacing, color, type size, visual weight beyond the above | 🧪 deferred | Goes to the phone design pass todo (D-01) |
+Elements and kinds: E1 Needs you list (list, static) · E2 Needs you card (form, control, static; its "list" hit is false) ·
+E3 Header actions (control) · E4 Thread (list, control, static) · E5 Reply box (form, control, static) · E6 Call link
+(a control; detected as media from its decorative icon, false hit) · E7 Business Folder (list) · E8 Technical details
+(control) · E9 Owner tables (list, static) · E10 Contact screen (form, list, nav, static) · E11 Room sections (list,
+static) · E12 Booking page (form, list, control).
+
+A `backstop` row is a statement a browser or feature test must prove: `{ statement, verification: backstop }`.
+
+| Element | Category | Status | Truth / statement / reason |
+|---------|----------|--------|----------------------------|
+| E1 Needs you list | empty | resolved (explicit) | "No one is waiting on you." shows only when the query succeeded and found nothing (P-07, D-15). |
+| E1 Needs you list | error | resolved (explicit) | A failed query shows the plain error line, never the empty line, and the rest of the dashboard stays up (P-07). |
+| E1 Needs you list | loading | resolved (explicit) | `$isLazy = false`: the list is in the first response a keyboard can reach; a poll refreshes it in place (P-01). |
+| E1 Needs you list | populated | resolved (explicit) | Each item is four lines in P-02 order; items run band first, then longest wait (P-02, D-06). |
+| E1 Needs you list | partial | resolved (explicit) | An empty customer text reads "(no words)" (P-05); who falls back to phone, then email, then "A customer with no name or number" (D-10, For Ian 6). |
+| E1 Needs you list | overflow | resolved (backstop) | `{ statement: "A 60-character name and a 50-character unbroken email address wrap inside the item at 375 and 390 with no sideways page scroll", verification: backstop }` |
+| E1 Needs you list | zero-one-many | resolved (backstop) | `{ statement: "One item and 40 items render the same item shape with no cap or pagination (D-13), and the wait line reads '1 minute', never '1 minutes'", verification: backstop }` |
+| E1 Needs you list | long-text | resolved (explicit) | The customer's text is cut at 120 characters in PHP, escaped, with hidden characters marked (P-05). |
+| E2 Needs you card | empty | resolved (explicit) | With no draft but an item waiting, the compact "Needs you" section shows the reason line (P-16); an empty draft is refused under its field (P-21). |
+| E2 Needs you card | loading | resolved (explicit) | The card is in the page's first response; Send's in-flight state is the E5 loading row. |
+| E2 Needs you card | error | resolved (explicit) | A failed or refused Send or Discard shows in the persistent polite live region and focus stays in the reply area (P-20); field errors sit under the box (P-21). |
+| E2 Needs you card | populated | resolved (explicit) | The card's parts run in P-12 order. |
+| E2 Needs you card | partial | resolved (explicit) | The wrote-again and not-alerted flags are callouts on their own lines (P-13, P-14); no draft gives the compact section (P-16). |
+| E2 Needs you card | overflow | resolved (backstop) | `{ statement: "A 1,600-character draft at 375 shows in full with no inner scroll (scrollHeight <= clientHeight) (P-15)", verification: backstop }` |
+| E2 Needs you card | zero-one-many | dismissed | False hit: there is one card per conversation. The many-messages list is the thread, its own element (E4, P-17, P-22). |
+| E2 Needs you card | long-text | resolved (explicit) | Long flags are callouts that wrap (P-13, P-14); the customer's text is its own paragraph; the draft box grows with its text (P-15). |
+| E3 Header actions | loading, error | dismissed | Stock Filament action behavior, unchanged this phase; P-10 changes color and size only (D-17). |
+| E3 Header actions | long-text | resolved (explicit) | The labels are fixed short words; the actions stay on one row or wrap and never push the page wide (Phone fit). |
+| E4 Thread | empty | resolved (backstop) | `{ statement: "A conversation with no messages shows no count line and no 'Show earlier messages' button", verification: backstop }` |
+| E4 Thread | loading | resolved (backstop) | `{ statement: "After 'Show earlier messages', a poll keeps the loaded count and never moves scroll, focus or the VoiceOver cursor (P-17, P-22); browser test with the owner scrolled partway up", verification: backstop }` |
+| E4 Thread | error | resolved (explicit) | A failed message keeps its "Didn't send" badge and gets one plain line saying what to do for its cause (P-20, Wording B). |
+| E4 Thread | populated | resolved (explicit) | Every message shows its who-sent label, channel word, time and, outgoing, its status badge (P-18, P-19). |
+| E4 Thread | partial | resolved (explicit) | A person's send with no `resolved_by` shows "A team member", never "Front desk"; the customer label falls back to phone, then email (P-18). |
+| E4 Thread | overflow | resolved (explicit) | No 60vh scroll box: the thread is part of the page, oldest first, under the card (P-17). |
+| E4 Thread | zero-one-many | resolved (explicit) | The count line and the button show only while more than 30 messages exist; each press loads 30 more (P-22). |
+| E4 Thread | long-text | resolved (backstop) | `{ statement: "A long message and an unbroken 200-character link wrap inside the message at 375 and 390 with no sideways page scroll", verification: backstop }` |
+| E5 Reply box | empty | resolved (explicit) | An empty reply is refused under the field with `aria-invalid` and `aria-describedby` (P-21). |
+| E5 Reply box | loading | resolved (backstop) | `{ statement: "While a Send is in flight it cannot be pressed again: a double press sends one message (browser test asserts one outbound row)", verification: backstop }` |
+| E5 Reply box | error | resolved (explicit) | A failed or refused send fills the always-present `role="status"` polite live region with a danger callout; focus stays (P-20). |
+| E5 Reply box | partial | dismissed | A single field: there is nothing partial to show. |
+| E5 Reply box | overflow | resolved (backstop) | `{ statement: "A 1,600-character reply at 375 shows in full with no inner scroll (P-15)", verification: backstop }` |
+| E5 Reply box | long-text | resolved (explicit) | The box grows with its text (P-15); a reply over the limit is refused through the live region (P-20). |
+| E6 Call link | empty, populated | dismissed | False hit (media, from the decorative phone icon): it is a `tel:` link shown only for an opted-out texting contact, who always has a number (P-16). |
+| E6 Call link | loading, error | dismissed | A plain `tel:` link makes no request; the device handles the call. |
+| E6 Call link | overflow, long-text | resolved (explicit) | The visible text and the spoken name are the same short string; a non-US number prints as stored (P-16, P-43). |
+| E7 Business Folder | empty | resolved (explicit) | "No version is live yet. Click Sync Now." stays; Technical details shows nothing it has no data for. |
+| E7 Business Folder | loading | dismissed | The page is server-rendered and Sync Now is the stock action, unchanged. |
+| E7 Business Folder | error | resolved (explicit) | Refusal lines are danger callouts (P-30); the status line says once which version stays live (P-33). |
+| E7 Business Folder | populated | resolved (explicit) | Plain-view contents and the Technical details split as P-32 lists. |
+| E7 Business Folder | partial | resolved (explicit) | No offer or alert warning means no callout; each part shows only what it has. |
+| E7 Business Folder | overflow | resolved (backstop) | `{ statement: "At 375 the Offers callout and the three rooms/... paths break at '/' and the page does not scroll sideways (P-31)", verification: backstop }` |
+| E7 Business Folder | zero-one-many | resolved (explicit) | One callout per refusal line and one per offer warning (P-30). |
+| E8 Technical details | loading, error | dismissed | A native `<details>` whose content is in the page: no request. |
+| E8 Technical details | long-text | resolved (backstop) | `{ statement: "Opened at 375 and 390, the fingerprint, git sha and model IDs wrap inside the page with no sideways page scroll", verification: backstop }` |
+| E9 Owner tables | empty, loading, error, zero-one-many | dismissed | Stock Filament table states and pagination, unchanged; re-checked, not redesigned. |
+| E9 Owner tables | populated | resolved (explicit) | Every owner table is `stackedOnMobile()` with column labels (P-41) and the Customer formatter (P-08). |
+| E9 Owner tables | partial | resolved (explicit) | The who formatter retires "(no name)" from every table (P-08); phone numbers use the one formatter (P-43). |
+| E9 Owner tables | overflow | resolved (backstop) | `{ statement: "Every table screen at 375 and 390 has no sideways page scroll, and the Schedule at 1280 has What at least 240 px wide with no sideways table scroll (P-41, P-42)", verification: backstop }` |
+| E9 Owner tables | long-text | resolved (explicit) | Customer, Job and Visit note wrap (P-42); stacked cells wrap; nothing is hidden (P-41). |
+| E10 Contact screen | empty, partial | resolved (backstop) | `{ statement: "A contact with no phone or no email shows each label with a placeholder, and the Playwright ARIA snapshot of the Contact section shows no term node with an empty name (D-38)", verification: backstop }` |
+| E10 Contact screen | loading, error | dismissed | Server-rendered stock screen, unchanged. |
+| E10 Contact screen | populated | resolved (explicit) | Each label is paired with its value (D-38); Phone shows in the grouped format (P-43). |
+| E10 Contact screen | overflow | resolved (explicit) | The four columns collapse to one; the Projects and Appointments tabs' tables are `stackedOnMobile()` (Phone fit). |
+| E10 Contact screen | zero-one-many | dismissed | The Projects and Appointments tabs use stock table empty states, unchanged. |
+| E10 Contact screen | long-text | resolved (backstop) | `{ statement: "A 50-character unbroken email wraps at 375 with no sideways page scroll", verification: backstop }` |
+| E11 Room sections | empty, loading, error, zero-one-many | dismissed | Each room's own states from its phase, unchanged; the section is re-checked, not redesigned. |
+| E11 Room sections | populated, partial | resolved (explicit) | Room sections adopt the Customer formatter and the time format only (P-08, P-40). |
+| E11 Room sections | overflow, long-text | resolved (backstop) | `{ statement: "The dashboard with every room section at 375 and 390 has no sideways page scroll and no clipped text", verification: backstop }` |
+| E12 Booking page | populated | resolved (explicit) | Each time button's visible time reads in the one format ("9 AM", "9:30 AM"), and its visible text and spoken name change together and stay the same string (D-29, P-40, WCAG 2.5.3); a browser test asserts both. |
+| E12 Booking page | overflow | resolved (backstop) | `{ statement: "Re-checked at 375 and 390: one column, 48 px targets, no sideways scroll, usable at 200 percent zoom (08-UI-SPEC)", verification: backstop }` |
+| E12 Booking page | empty, loading, error, partial, zero-one-many, long-text | dismissed | 08-UI-SPEC owns these states and they stand; only the time format changes (P-40). |
+
+Outside the probe: looks-only findings (spacing, color, type size, visual weight beyond the above) go to the phone design
+pass todo, not into this phase (D-01). The keyboard-only and VoiceOver walk is the UAT walk script above.
 
 ---
 
@@ -412,12 +464,12 @@ Approve or change each. Nothing here changes what is held, sent or alerted.
 
 ## Checker Sign-Off
 
-- [ ] Dimension 1 Copywriting: PASS
-- [ ] Dimension 2 Visuals: PASS
-- [ ] Dimension 3 Color: PASS
-- [ ] Dimension 4 Typography: PASS
-- [ ] Dimension 5 Spacing: PASS
-- [ ] Dimension 6 Registry Safety: PASS
-- [ ] Dimension 7 Inventory Provenance: PASS
+- [x] Dimension 1 Copywriting: FLAG (non-blocking: "Send", "Discard" and "Send anyway" are single verbs, unchanged from approved phases; say whether Take over and Hand back's "current behavior" means no confirmation)
+- [x] Dimension 2 Visuals: PASS
+- [x] Dimension 3 Color: PASS
+- [x] Dimension 4 Typography: FLAG (non-blocking: four inherited weights; mark the table "inherited, not declared")
+- [x] Dimension 5 Spacing: FLAG (non-blocking: the inherited 12 px gap is in the prose but not the table)
+- [x] Dimension 6 Registry Safety: PASS
+- [x] Dimension 7 Inventory Provenance: PASS
 
-**Approval:** pending
+**Approval:** approved by gsd-ui-checker 2026-12-20. Ian's sign-off on the Wording table (CONTEXT D-27) and the "For Ian" items is separate and still open.
