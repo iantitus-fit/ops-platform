@@ -5,11 +5,11 @@ milestone_name: Model Home
 current_phase: 11
 current_phase_name: Phone Design Pass
 status: planning
-stopped_at: Phase 11 context gathered
-last_updated: "2026-12-20T17:26:51.443Z"
+stopped_at: Phase 11 UI-SPEC approved
+last_updated: "2026-12-20T20:57:26.964Z"
 last_activity: 2026-12-14
 last_activity_desc: Phase 10 complete, transitioned to Phase 11
-state_head: e8aacc4bf3501c3d0e800a53b5118a640b4d3a50
+state_head: 8c1bca56c84b61576089b06883a78ef932bf17e2
 progress:
   total_phases: 9
   completed_phases: 7
@@ -441,9 +441,9 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-20T17:26:51.265Z
-Stopped at: Phase 11 context gathered
-Resume file: .planning/phases/11-phone-design-pass/11-CONTEXT.md
+Last session: 2026-12-20T20:57:26.782Z
+Stopped at: Phase 11 UI-SPEC approved
+Resume file: .planning/phases/11-phone-design-pass/11-UI-SPEC.md
 
 ## Operator Next Steps
 
