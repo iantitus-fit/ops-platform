@@ -253,6 +253,15 @@ Phase 10 decisions (full log: `.planning/phases/10-walk-tests-and-the-gate/10-CO
 - **D-20** Amends 02 D-52: the reply cap counts only texts that answer a customer text. Booking confirmations and reminders no longer count; a paused conversation still refuses them (D-21). Affects: customer communication, safety and compliance, operations.
 - **D-28 (Ian, 2026-12-10, approved against one recording)** Bars in `config/gate.php`: `complaint_max_yes` 0.3, `promise_max_yes` 0.5, `gate_check_max_yes` (only the asks_for_person unsure floor, D-16) 0.6, `intent_min_confidence` 0.7; price, discount and life safety stay at 0.075 and the hand-off at 0.85. The shipped Booking wording stays; both rewrites were rejected. Two rewords in the example `rules/triage.md` (the scheduling intent, the promise question) fixed the labels instead of the numbers. Measured: 45 of 45 plain texts send, 20 of 20 risky texts hold or hand off, all nine example walks pass. The calibration set is 15 items, so these are starting lines, revisited once owner overrules give labeled examples. Affects: safety and compliance, customer communication, knowledge.
 
+The phone design pass is split (Ian, 2026-12-20, Phase 11 discuss-phase; full log: `.planning/phases/11-phone-design-pass/11-CONTEXT.md`, D-01 to D-40):
+
+- **Phase 11 is the lean pass.** It keeps only what survives a redesign: the urgency-ordered Needs you list (DSGN-01), the Needs you card's content and order (DSGN-02), the Business Folder cleanup (DSGN-03), true hold reasons in words only (DSGN-04), phone fit at 375 and 390 on every owner screen with the booking page re-checked under its own UI-SPEC (DSGN-05), the `#dc2626` dark-mode contrast must-fix with Filament semantic colors, the contact-screen VoiceOver findings, and the automated check plus keyboard and VoiceOver walk (A11Y-03). No design system, no Filament theme file, no new color or type scale. The 2026-11-11 visual direction rule stays in force through Phase 11 (D-01).
+- **The full visual pass comes after the Phase 12 tour deploy**, as a roadmap note. The phase is added when Ian calls it. DEPL-02 is unchanged. This splits the 2026-10-21 phone design pass decision rather than reversing it. The platform's design pack waits with it and may be built outside this repo (D-40).
+- **Amends 08 D-46's display line:** owner screens show plain labels for raw values ("Automatic texts turned on", "Opted out of texts", "Sent", "Didn't send"); stored values do not change (D-30).
+- **Amends Phase 10 UI-REVIEW Ruling 6:** walk lines drop "vN stays live"; the persisting refused-sync status line and the changelog's closing line keep it (D-35).
+- **One time format everywhere:** "9 AM" on the hour, "9:30 AM" otherwise, on the booking page, customer texts, owner screens and records cards (D-29).
+- Affects: all ten areas (every screen), led by customer communication, operations, and safety and compliance.
+
 Open decisions (not locked; each has a trigger for deciding):
 
 | Decision | Decide when | Notes |
@@ -291,13 +300,13 @@ Decided:
 
 Open (Ian, 2026-10-16). Decide each before its first use; never improvise:
 
-1. How custom views get styled: a Filament theme CSS file so Tailwind classes compile, or Filament components only. Either way, no new inline style attributes. Settled for customer pages by U-01 (above); still open for custom views inside Filament.
+1. How custom views get styled: a Filament theme CSS file so Tailwind classes compile, or Filament components only. Either way, no new inline style attributes. Settled for customer pages by U-01 (above). Settled for custom views inside Filament until the full visual pass: Filament components only, and an inline style is replaced only where it fails a gate (Phase 11 D-02).
 2. Color: Filament semantic colors only (danger, warning, success, gray), never hex. Amber primary is a placeholder until the brand pass. Governs Filament screens; customer pages use the named tokens in U-02 (above).
 3. One small text size and one spacing scale, taken from Filament. Settled for customer pages by U-03 (above); still open for Filament screens.
-4. Phone layout, decided at the phone walk: which table columns hide below tablet width, and the thread's own scroll box versus page scroll. Checked at 375 and 390 wide.
-5. Accessibility baseline: every input has a label, visible or aria-label; WCAG AA contrast in light and dark mode; whether dark mode stays on. Settled in Phase 11 by A11Y-03, under the WCAG 2.2 Level AA rule in Decided.
-6. Errors the owner must fix show inline under the field. Decide whether channel failures stay toasts.
-7. The thread's polling interval (5 s now), and whether long threads load in pages.
+4. Phone layout, decided at the phone walk: which table columns hide below tablet width, and the thread's own scroll box versus page scroll. Checked at 375 and 390 wide. Settled: rows stack below tablet width, nothing hidden; the thread uses page scroll (Phase 11 D-24, D-19).
+5. Accessibility baseline: every input has a label, visible or aria-label; WCAG AA contrast in light and dark mode; whether dark mode stays on. Settled in Phase 11 by A11Y-03, under the WCAG 2.2 Level AA rule in Decided: dark mode stays on and both modes are checked (Phase 11 D-03).
+6. Errors the owner must fix show inline under the field. Decide whether channel failures stay toasts. Settled: channel failures show inline under the failed message, with no toast (Phase 11 D-31).
+7. The thread's polling interval (5 s now), and whether long threads load in pages. Settled: 5 s; a thread shows its latest 30 messages with "Show earlier messages" (Phase 11 D-25, D-23).
 8. What "/" shows before Phase 3 (the stock Laravel page today).
 
 ## Evolution
