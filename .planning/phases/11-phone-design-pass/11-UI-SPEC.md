@@ -143,6 +143,7 @@ This phase declares **no new scale** (CONTEXT D-01). Spacing is whatever Filamen
 |-------|-------|-------|
 | xs | 4px | Stays: gaps in the Business Folder lists |
 | sm | 8px | Stays: gaps inside the card's form |
+| (inline) | 12px (0.75rem) | Stays, inherited (D-02): an existing inline gap in the three views. Not a new token |
 | md | 16px | Stays: space between the card and the thread; Filament page and section padding |
 | lg to 3xl | Filament's own | Not touched |
 
@@ -154,12 +155,15 @@ Exceptions: none new. Tap targets: every control is at least 24 by 24 CSS px (WC
 
 No new size or weight (CONTEXT D-01). The sizes and weights on these screens are the ones Filament components emit, listed so the checker can see what is inherited. New markup sets none: no `font-size`, no `font-weight`, no `<strong>` for emphasis beyond the labels already used.
 
+**Every size and weight below is inherited from Filament, not declared by this phase.** The four weights (400, 500, 600, 700) are what Filament's components emit; the type scale is the full visual pass's decision (D-01).
+
 | Role | Size | Weight | Line Height | Source |
 |------|------|--------|-------------|--------|
-| Body | 14px (`text-sm`) | 400 | 1.43 | Filament body and table text |
-| Label | 12px (`text-xs`) | 500 | 1.33 | `fi-badge` |
-| Heading | 16px (`text-base`) | 600 | 1.5 | `fi-section-header-heading`, callout heading is 14px at 500 |
-| Display | 24 to 30px | 700 | 1.2 | Filament page title (`fi-header-heading`) |
+| Body | 14px (`text-sm`) | 400 (inherited) | 1.43 | Filament body and table text |
+| Label | 12px (`text-xs`) | 500 (inherited) | 1.33 | `fi-badge` |
+| Callout heading | 14px (`text-sm`) | 500 (inherited) | 1.43 | `fi-callout-heading` |
+| Heading | 16px (`text-base`) | 600 (inherited) | 1.5 | `fi-section-header-heading` |
+| Display | 24 to 30px | 700 (inherited) | 1.2 | Filament page title (`fi-header-heading`) |
 
 The thread's existing `font-size: 0.875rem` inline lines stay (D-02). Customer pages keep 08 U-03 (16, 24, 32 px; 400 and 600).
 
@@ -194,7 +198,7 @@ Color is never the only cue: every color above sits beside words, and callouts a
 
 ## Copywriting Contract
 
-House rules: no exclamation points, no em dashes, plain words (02.1 D-41). Everything in sections A to F below is **for Ian's approval** (CONTEXT D-27); until approved it is a proposal. Tests that quote changed words change first.
+House rules: no exclamation points, no em dashes, plain words (02.1 D-41). Sections A to F below are **approved by Ian, 2026-12-21** (CONTEXT D-27), with his five amendments applied (Section A blank-words promise, B provider line, C Front desk On, E paused reason line, E Offers date). Tests that quote changed words change first.
 
 | Element | Copy |
 |---------|------|
@@ -208,15 +212,17 @@ House rules: no exclamation points, no em dashes, plain words (02.1 D-41). Every
 
 ### A. Hold reasons (D-27, DSGN-04). Words only; what is held does not change
 
+**Approved by Ian, 2026-12-21.**
+
 The sentence names the real cause. The four cases the todo names must never read "no price on file" unless a price is truly missing.
 
-| Cause (stored code) | Today | Proposed |
+| Cause (stored code) | Today | Approved |
 |---------------------|-------|----------|
 | A service with no price on file (`price:no_sentence`, names given) | "Held: no price on file for AC repair" | Same |
 | A service that needs the customer's answers first (`price:no_sentence` from a `NEEDS_ANSWERS` pick) | "Held: no price on file for AC repair" (wrong) | "Held: waiting on the customer's answers for AC repair" |
 | Both kinds in one text | "Held: no price on file for Furnace install and AC repair" (wrong for one) | "Held: no price on file for Furnace install, and waiting on the customer's answers for AC repair" |
 | Price asked, no service named (`price:no_sentence`, no names) | "Held: no price on file for this question" | Same |
-| A reply with no words, marked a promise (`label:promise`, blank words) | "Held: makes a promise" | "Held: marked as a promise, and no reply was written" (the sentence for a promise found in written words stays "Held: makes a promise") |
+| A reply with no words, marked a promise (`label:promise`, blank words) | "Held: makes a promise" | "Held: the front desk didn't write a reply. Write one before you send." (the sentence for a promise found in written words stays "Held: makes a promise") |
 | The safety check did not answer (`classifier_failed`) | "Held: the safety check did not answer" | Same, and it must show whenever this is the cause, blank words or not |
 | The safety check unsure about a person (`classifier_unsure:asks_for_person`) | "Held: may want to talk to a person" | Same, and it must show whenever this is the cause, blank words or not |
 | The safety check unsure, anything else (`classifier_unsure`) | "Held: the safety check was not sure" | "Held: the safety check could not tell if this needs you" |
@@ -226,26 +232,32 @@ Which stored code each of the four todo cases carries is the planner's to confir
 
 ### B. What to do when a send fails (D-31)
 
+**Approved by Ian, 2026-12-21.**
+
 Shown under the failed message and in the live region (P-20). Keyed by `messages.meta.error` and the contact's opt-out state.
 
 | Cause | Line |
 |-------|------|
 | The customer opted out (`meta.error` "Opted out (21610)", or the contact is opted out) | "Not sent: this customer opted out of texts. Call them instead." |
-| The text provider refused it, or any other channel error | "Not sent: the text provider refused it. Send the reply again to try once more." |
+| The text provider refused it, or any other channel error | "Not sent: the text didn't go through. Send it again to try once more." |
 | The owner's own Send was refused before sending (closed, paused, too long, another reply in flight) | The existing refusal sentence from `OutboundSender` and `SendOwnerReply`, shown unchanged in the live region |
 
 ### C. The Front desk card on the Business Folder page (D-34)
 
+**Approved by Ian, 2026-12-21.**
+
 Heading stays "Front desk". The sentence does not repeat the heading or show model IDs.
 
-| State | Today | Proposed |
+| State | Today | Approved |
 |-------|-------|----------|
-| On | "Front desk: Front desk answers texts with openai gpt-5, then anthropic claude-sonnet." | "On. It answers your customers' texts." |
+| On | "Front desk: Front desk answers texts with openai gpt-5, then anthropic claude-sonnet." | "On. It answers your customers' texts and holds the ones that need you." |
 | Off | "Front desk: off. No agent file answers texts, so customer texts wait for you here." | "Off. No agent file answers texts, so customer texts wait for you here." |
 
 The agent file's name and the model chain go under Technical details.
 
 ### D. Plain labels for raw values (D-30). Stored values do not change
+
+**Approved by Ian, 2026-12-21.**
 
 | Where | Raw value | Label |
 |-------|-----------|-------|
@@ -262,16 +274,18 @@ The agent file's name and the model chain go under Technical details.
 
 ### E. The Needs you list and the Business Folder strings
 
+**Approved by Ian, 2026-12-21.**
+
 | Element | Copy |
 |---------|------|
 | Band badges | "Safety", "Complaint", "No reply sent", "Wants a person", "Change request" |
 | Wait line | "Waiting " + the `DurationText` words: "Waiting 42 minutes", "Waiting 1 hour 31 minutes", "Waiting 2 days 4 hours", "Waiting under a minute". Measured from the customer's last text. A conversation with no customer text has no wait line. |
 | Reason line, a held draft | The stored plain reason, e.g. "Held: waiting on the customer's answers for AC repair" |
-| Reason line, a paused conversation | The paused reason's lead (`PausedReason::bannerLead()`): "A safety message went out.", "The customer asked for a person.", "The reply limit was reached."; for Take over and Owner replied, "You are handling this conversation." |
+| Reason line, a paused conversation | The paused reason's lead (`PausedReason::bannerLead()`): "A safety message went out.", "The customer asked for a person.", "The reply limit was reached."; for Take over and Owner replied, "{name} is handling this conversation.", where name is the user in `conversations.paused_by`; when `paused_by` is empty, "A team member is handling this conversation." No "You" anywhere (D-18). |
 | Reason line, no reply was sent | The words stored on the alert: "The reply could not be sent." or "The customer opted out of texts, so call them." For an opted-out customer who texted again: "Opted out of texts, so call them." |
 | Reason line, anything else | The alert reason's `plainWords()`, e.g. "Complaint", "Booked customer asked about the visit", "Reply limit reached" |
 | Who | The contact's name; else "(555) 201-4477" for a `+1` number, any other number as stored; else the email |
-| Offers warning | "Fix business/offers/spring-tuneup.md: it has no end date. Spring Tune-up has run since 2026-08-01. Add an end date, or check it is still meant to run." |
+| Offers warning | "Fix business/offers/spring-tuneup.md: it has no end date. Spring Tune-up has run since Aug 1, 2026. Add an end date, or check it is still meant to run." The start date uses the owner date format (`M j, Y`), not ISO. |
 | Alert warning | Unchanged sentence, in a warning callout, with the "Open your profile" link |
 | Refused-sync status line | "Rejected · Dec 20, 9 AM · v3 stays live" or "Rejected · Dec 20, 9 AM · Nothing is live yet" |
 | Technical details summary | "Technical details" |
@@ -279,6 +293,8 @@ The agent file's name and the model chain go under Technical details.
 | Thread empty | "No messages yet." (unchanged) |
 
 ### F. Time format (D-29)
+
+**Approved by Ian, 2026-12-21.**
 
 One formatter prints a time: minute zero drops (`9 AM`), otherwise `g:i A` (`9:30 AM`). Owner lines add the date: `M j, ` before it. The long lines keep their long date: `l, F j, Y \a\t ` before it.
 
@@ -439,14 +455,14 @@ pass todo, not into this phase (D-01). The keyboard-only and VoiceOver walk is t
 
 ## For Ian
 
-Approve or change each. Nothing here changes what is held, sent or alerted.
+**All ten approved by Ian, 2026-12-21, as proposed, with item 1 as amended.** Nothing here changes what is held, sent or alerted.
 
-1. **Wording table, sections A to F.** The whole table is yours to approve (CONTEXT D-27). The new sentences most worth a read: "Held: waiting on the customer's answers for AC repair"; "Held: marked as a promise, and no reply was written"; the two failure lines; the Front desk sentence "On. It answers your customers' texts."; the Offers warning with its extra two sentences.
+1. **Wording table, sections A to F.** Approved with five amendments, now in the tables above (CONTEXT D-27): the blank-words promise reads "Held: the front desk didn't write a reply. Write one before you send."; the provider or channel failure reads "Not sent: the text didn't go through. Send it again to try once more."; the Front desk sentence reads "On. It answers your customers' texts and holds the ones that need you."; the Take over and Owner replied reason line reads "{name} is handling this conversation." (from `conversations.paused_by`, else "A team member is handling this conversation.", no "You", D-18); the Offers warning's start date reads "Aug 1, 2026", not ISO.
 2. **Badge colors for the two bands CONTEXT left to this file.** Wants a person is `info` (blue), Change request is `gray`. Safety and Complaint are `danger`, No reply sent is `warning`. Say so if you want them different.
 3. **Callouts instead of badges for the two long flags** ("The customer wrote again since this draft", "Not alerted: ..."). A Filament badge cuts long text off with an ellipsis, which is the "cut off" problem the todo describes. The callout is a stock component and wraps.
 4. **Table stacking happens at 640 px, not at tablet width.** `stackedOnMobile()` is the stock mechanism and Filament's own breakpoint is `sm` (640 px). It covers 375 and 390 and it needs no theme file. A narrower stock option does not exist.
 5. **Every failure in the thread is inline, not only channel failures.** A refusal on the owner's own Send (closed, paused, too long) uses the same live region, so the owner meets one pattern. Success toasts stay.
-6. **A contact with no name, no phone and no email.** CONTEXT D-10 covers name, phone and email only. The list item reads "A customer with no name or number" in that case (proposed, not in CONTEXT).
+6. **A contact with no name, no phone and no email.** CONTEXT D-10 covers name, phone and email only. The list item reads "A customer with no name or number" in that case (not in CONTEXT; approved by Ian, 2026-12-21).
 7. **Reopen conversation stays the primary button** on a closed conversation, because the reply box is disabled there and it is the only action. All four header actions become Small.
 8. **Files list shows paths only.** File types move to Technical details with the fingerprint, so the visible list is shorter and matches D-32's "developer detail folded away".
 9. **The dev chat color is `#b91c1c`**, a hex on a page that sits outside the Filament panel and already hand-styles every color. It is a local-only page. The alternative is to leave it, since it passes in its own light-only layout (4.62:1); CONTEXT listed it as a must-fix so the spec fixes it.
@@ -467,9 +483,9 @@ Approve or change each. Nothing here changes what is held, sent or alerted.
 - [x] Dimension 1 Copywriting: FLAG (non-blocking: "Send", "Discard" and "Send anyway" are single verbs, unchanged from approved phases; say whether Take over and Hand back's "current behavior" means no confirmation)
 - [x] Dimension 2 Visuals: PASS
 - [x] Dimension 3 Color: PASS
-- [x] Dimension 4 Typography: FLAG (non-blocking: four inherited weights; mark the table "inherited, not declared")
-- [x] Dimension 5 Spacing: FLAG (non-blocking: the inherited 12 px gap is in the prose but not the table)
+- [x] Dimension 4 Typography: FLAG (non-blocking: four inherited weights; the table now marks them inherited, 2026-12-21)
+- [x] Dimension 5 Spacing: FLAG (non-blocking: the inherited 12 px gap is now in the table, 2026-12-21)
 - [x] Dimension 6 Registry Safety: PASS
 - [x] Dimension 7 Inventory Provenance: PASS
 
-**Approval:** approved by gsd-ui-checker 2026-12-20. Ian's sign-off on the Wording table (CONTEXT D-27) and the "For Ian" items is separate and still open.
+**Approval:** approved by gsd-ui-checker 2026-12-20. Ian signed off the Wording table (CONTEXT D-27) and all ten "For Ian" items on 2026-12-21, with five wording amendments.
