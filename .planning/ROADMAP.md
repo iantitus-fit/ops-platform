@@ -441,38 +441,44 @@ Plans:
   5. Every other owner-facing screen that exists by now works on a phone at 375 and 390 wide: each room's dashboard section, the schedule screen and the minutes-to-booked summary. The customer booking page, built phone-first in Phase 8, is re-checked at 375 and 390.
   6. Every owner-facing screen passes the automated accessibility check and a keyboard-only and VoiceOver walk at 375 and 390 wide. The front desk and team rooms' dashboard sections join the automated check here (A11Y-01). PROJECT.md Frontend open item 5 is settled here.
 
-**Plans**: 15 plans in 8 waves
+**Plans**: 19 plans in 9 waves
 
 Plans:
 **Wave 1**
 - [ ] 11-01-PLAN.md — One who and phone formatter, customer text for owner screens, the duration words in App\Support; the contact screen's Phone value formatted (D-09, D-10, D-14, D-38)
 - [ ] 11-02-PLAN.md — The accessibility harness: owner screens in light and dark at 375 and 390, a poll counter, the no-new-style and no-hex contract test (A11Y-03, D-02, D-03)
-- [ ] 11-03-PLAN.md — One time format through ClockText: the booking page, confirmation and reminder texts, and every test quoting the old form (D-29)
 - [ ] 11-04-PLAN.md — True hold reasons, words only: HeldReasonWords, redrawn for existing drafts, gate:export unchanged (DSGN-04, D-27, D-28)
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 11-05-PLAN.md — The holding reply and the records card read the one time format; the walk reader matches the card (D-29)
+- [ ] 11-03-PLAN.md — One time format through ClockText: the booking page and its spoken names, and the owner-screen and room tests quoting the old form (D-29)
 - [ ] 11-06-PLAN.md — The Needs you list: held drafts and paused conversations, bands, one link each; Drafts waiting and Customers waiting retired (DSGN-01, D-04 to D-14)
-- [ ] 11-07-PLAN.md — The contact screen in both modes with nothing exempted, the empty-term spike, plain timeline labels and dates (A11Y-03, D-29, D-30, D-38)
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 11-08-PLAN.md — The Business Folder page: the Offers warning names its file, refusals as callouts, walk lines without "stays live", Technical details (DSGN-03, D-32 to D-36)
+- [ ] 11-07-PLAN.md — The contact screen in both modes with nothing exempted, the empty-term spike, plain timeline labels and dates (A11Y-03, D-29, D-30, D-38)
+- [ ] 11-08-PLAN.md — The Business Folder page: the Offers warning names its file, Technical details, the Front desk sentence once (DSGN-03, D-32 to D-34, D-36)
 - [ ] 11-09-PLAN.md — Needs you rule 2 (the customer left with no reply), the alert bands and reason lines, the empty and failed states that keep polling (D-04, D-06, D-15)
-- [ ] 11-10-PLAN.md — Every owner table stacks on a phone and names customers one way; plain status labels (DSGN-05, D-10, D-24, D-30)
+- [ ] 11-16-PLAN.md — The time sweep in the booking, alert and project tests: confirmation and reminder texts read "10 AM", send timing unchanged (D-29)
+- [ ] 11-17-PLAN.md — The time sweep in the walk, walk gate and owner intelligence tests; no walk recording touched (D-29)
 
 **Wave 4** *(blocked on Wave 3 completion)*
-- [ ] 11-11-PLAN.md — Typed replies record their sender (after a grep of every resolved_by reader); the thread names who sent each message, has no inner scroll and pages by 30 (D-18, D-19, D-23)
+- [ ] 11-05-PLAN.md — The holding reply and the records card read the one time format; the walk reader matches the card (D-29)
+- [ ] 11-10-PLAN.md — Every owner table stacks on a phone and names customers one way (DSGN-05, D-10, D-24)
+- [ ] 11-18-PLAN.md — The Business Folder page's refused sync: refusals and the alert warning as callouts, walk lines without "stays live", the page's times (DSGN-03, D-02, D-29, D-35)
 
 **Wave 5** *(blocked on Wave 4 completion)*
-- [ ] 11-12-PLAN.md — Needs you on a phone and for a screen reader: short link names, polls that keep focus, both modes (D-09, D-12)
+- [ ] 11-11-PLAN.md — Typed replies record their sender (after a grep of every resolved_by reader); the thread names who sent each message, has no inner scroll and pages by 30 (D-18, D-19, D-23)
+- [ ] 11-19-PLAN.md — Plain status labels, and every owner list on a phone in both modes; the looks-only note (DSGN-05, A11Y-03, D-30)
 
 **Wave 6** *(blocked on Wave 5 completion)*
-- [ ] 11-13-PLAN.md — The Needs you card: P-12 order, callouts, failures inline and announced, quieter header actions, boxes that grow, the Call link (DSGN-02, D-17, D-21, D-22, D-26, D-31)
+- [ ] 11-12-PLAN.md — Needs you on a phone and for a screen reader: short link names, polls that keep focus, both modes (D-09, D-12)
 
 **Wave 7** *(blocked on Wave 6 completion)*
-- [ ] 11-14-PLAN.md — The Schedule at 1280, 375 and 390; room rows through the formatters; room wording final (D-10, D-24, D-29, D-41)
+- [ ] 11-13-PLAN.md — The Needs you card: P-12 order, callouts, failures inline and announced, quieter header actions, boxes that grow, the Call link (DSGN-02, D-17, D-21, D-22, D-26, D-31)
 
 **Wave 8** *(blocked on Wave 7 completion)*
+- [ ] 11-14-PLAN.md — The Schedule at 1280, 375 and 390; room rows through the formatters; room wording final (D-10, D-24, D-29, D-41)
+
+**Wave 9** *(blocked on Wave 8 completion)*
 - [ ] 11-15-PLAN.md — The front desk and team rooms join the accessibility check, every owner screen swept in both modes, final style ceilings, the UAT walk gathered (A11Y-03, D-37, D-39)
 **UI hint**: yes
 
