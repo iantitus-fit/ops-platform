@@ -89,3 +89,12 @@
 ## Deferred Ideas
 
 - The full visual pass after Phase 12; the design pack; a count on the empty list; an open-file link; a platform-admin role; replacing the inline styles that pass.
+
+## Research rulings (Ian, 2026-12-22)
+
+| Question | Options presented | Choice |
+|---|---|---|
+| Q1 reason table | Accept as written; Keep Change request in; Don't add the two | Keep Change request in: a standalone `ChangeRequest` joins band 5, because only a person can move a booked visit; the two additions stand (D-06 ruling) |
+| Q2 Close then Reopen | Key on the close note; Let reopen bring it back | Let reopen bring it back when a rule still matches; no logic reads a note's words (D-04 amended) |
+| Q3 `resolved_by` on typed replies | Approve; Don't touch sending | Approve, tests first, after a grep of every `resolved_by` reader (D-18) |
+| Q4 to Q9 defaults | Use all six; Change some | Q4, Q6, Q7, Q9 as written (D-42); Q5 grouped international for non-`+1` (D-10 amended, P-43, P-16); Q8 room-section wording final, path wraps at 375 (D-41) |

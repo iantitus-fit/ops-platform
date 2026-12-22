@@ -159,6 +159,8 @@ The build is mostly stock Filament plus one derived-state query. The riskiest pa
 
 ### What comes back to Ian before planning (CONTEXT D-05, D-06)
 
+> **Ian ruled 2026-12-22; 11-CONTEXT.md wins where this file differs.** Q1: accepted, except a standalone `ChangeRequest` joins band 5 too (D-06 ruling). Q2: no note keying; a reopened conversation returns when a rule still matches (D-04 amended). Q3: approved, with a grep of every `resolved_by` reader first (D-18). Q4, Q6, Q7, Q9: defaults stand (D-42). Q5: grouped international (D-10 amended). Q8: wording final (D-41).
+
 | # | What | Why it needs Ian |
 |---|------|------------------|
 | Q1 | Reason table: `AppointmentBooked` and a standalone `ChangeRequest` are not list triggers; `LifeSafety` (web form) and `SafetyCheckMissing` are added to retention rule 2 | CONTEXT: "if any reason is left out of the list, the table comes back to Ian before planning" |
