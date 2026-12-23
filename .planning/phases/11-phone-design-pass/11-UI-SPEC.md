@@ -272,6 +272,30 @@ The agent file's name and the model chain go under Technical details.
 | Thread channel word | `sms`, `web`, `voice`, `email` | "Text", "Web form", "Voice", "Email" |
 | Any other enum badge on an owner screen (contact status, conversation status, lead source) | the raw key | A label from the same enum (`HasLabel`); the planner greps every `->badge()` and `->state()` and lists what it finds. A free-text lead source key the owner wrote prints as written. |
 
+**Added and approved by Ian, 2026-12-22** (plans 11-07 and 11-11). Two proposals were changed so the UI never says "assistant": `agent_paused` and `agent_resumed`. The project word is the business's singular from `ActiveConfig::projectWord()`.
+
+| Where | Raw value | Label |
+|-------|-----------|-------|
+| Timeline badge | `text_received` | "Text received" |
+| Timeline badge | `form_received` | "Web form received" |
+| Timeline badge | `reply_sent` | "Reply sent" |
+| Timeline badge | `note` | "Note" |
+| Timeline badge | `owner_alerted` | "Owner alerted" |
+| Timeline badge | `draft_held` | "Draft held" |
+| Timeline badge | `draft_discarded` | "Draft discarded" |
+| Timeline badge | `draft_answered` | "Draft closed as answered" |
+| Timeline badge | `intake_answered` | "Intake answer" |
+| Timeline badge | `agent_paused` | "Front desk stepped back" |
+| Timeline badge | `agent_resumed` | "Handed back to the front desk" |
+| Timeline badge | `room_entry` | "Room entry" |
+| Timeline badge | `project_opened` | "{project word} opened" (for example "Job opened") |
+| Timeline badge | `project_closed` | "{project word} closed" |
+| Timeline badge | `project_reopened` | "{project word} reopened" |
+| Timeline badge | `project_renamed` | "{project word} renamed" |
+| Thread status badge | `draft` | "Draft" |
+| Thread status badge | `received` | "Received" |
+| Thread status badge | `withdrawn` | "Withdrawn" |
+
 ### E. The Needs you list and the Business Folder strings
 
 **Approved by Ian, 2026-12-21.**
