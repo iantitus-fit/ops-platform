@@ -240,7 +240,7 @@ Shown under the failed message and in the live region (P-20). Keyed by `messages
 |-------|------|
 | The customer opted out (`meta.error` "Opted out (21610)", or the contact is opted out) | "Not sent: this customer opted out of texts. Call them instead." |
 | The text provider refused it, or any other channel error | "Not sent: the text didn't go through. Send it again to try once more." |
-| The owner's own Send was refused before sending (closed, paused, too long, another reply in flight) | The existing refusal sentence from `OutboundSender` and `SendOwnerReply`, shown unchanged in the live region |
+| The owner's own Send was refused before sending (closed, paused, too long, another reply in flight) | The existing refusal sentence from `OutboundSender` and `SendOwnerReply`, shown unchanged in the live region, except the paused sentence, which reads "The front desk is paused in this conversation." (Wording G, Ian, 2026-12-23) |
 
 ### C. The Front desk card on the Business Folder page (D-34)
 
@@ -308,7 +308,7 @@ The agent file's name and the model chain go under Technical details.
 | Reason line, a paused conversation | The paused reason's lead (`PausedReason::bannerLead()`): "A safety message went out.", "The customer asked for a person.", "The reply limit was reached."; for Take over and Owner replied, "{name} is handling this conversation.", where name is the user in `conversations.paused_by`; when `paused_by` is empty, "A team member is handling this conversation." No "You" anywhere (D-18). |
 | Reason line, no reply was sent | The words stored on the alert: "The reply could not be sent." or "The customer opted out of texts, so call them." For an opted-out customer who texted again: "Opted out of texts, so call them." |
 | Reason line, anything else | The alert reason's `plainWords()`, e.g. "Complaint", "Booked customer asked about the visit", "Reply limit reached" |
-| Who | The contact's name; else "(555) 201-4477" for a `+1` number, any other number as stored; else the email |
+| Who | The contact's name; else "(555) 201-4477" for a `+1` number, any other number in grouped international form, "+44 20 7946 0958" (P-43; CONTEXT D-10 amended 2026-12-22); else the email |
 | Offers warning | "Fix business/offers/spring-tuneup.md: it has no end date. Spring Tune-up has run since Aug 1, 2026. Add an end date, or check it is still meant to run." The start date uses the owner date format (`M j, Y`), not ISO. |
 | Alert warning | Unchanged sentence, in a warning callout, with the "Open your profile" link |
 | Refused-sync status line | "Rejected · Dec 20, 9 AM · v3 stays live" or "Rejected · Dec 20, 9 AM · Nothing is live yet" |
@@ -333,6 +333,26 @@ One formatter prints a time: minute zero drops (`9 AM`), otherwise `g:i A` (`9:3
 | Model-facing prompt lines (`FrontDeskPrompt`) | "g:i a" | Unchanged: not an owner or customer surface |
 
 Relative times ("5 minutes ago", `since()`) stay as Filament writes them.
+
+### G. The front desk's name (Ian, 2026-12-23)
+
+**Approved by Ian, 2026-12-23.** The owner never reads "assistant" in words drawn at display time; they say "front desk". Nothing stored and nothing the model reads changes. Tests that quote these change first (plan 11-13).
+
+| Where | Was | Now |
+|-------|-----|-----|
+| Hand back notification (`ViewConversation.php:39`) | "Handed back to the assistant" | "Handed back to the front desk" |
+| Paused banner (`ConversationThread::pausedBanner()`, :286) | "{lead} You're handling this. Hand back to the assistant when done." | "{lead} {name} is handling this. Hand back to the front desk when done.", where name is the user in `conversations.paused_by`; when `paused_by` is empty, "{lead} A team member is handling this. Hand back to the front desk when done." No "You" (D-18, Wording E). {lead} is `PausedReason::bannerLead()`, empty for Take over and Owner replied. |
+| Edited-draft label (`conversation-thread.blade.php:25`) | "The assistant wrote:" | "The front desk wrote:" |
+| Paused refusal (`OutboundSender::PAUSED`), shown to the owner in the live region (P-20) | "The assistant is paused in this conversation." | "The front desk is paused in this conversation." `SendBookingText` matches the constant, not the words, so a paused booking text is still skipped as "The conversation is paused." The sentence is never stored. |
+
+**Left unchanged on purpose:**
+
+| What | Why |
+|------|-----|
+| The stored timeline summaries: `PausedReason.php:38-41` ("...; the assistant stepped back") and `HandBackConversation.php:49` ("Handed back to the assistant") | Written when the event happens and never rewritten. Old and new rows read alike. |
+| `CustomerCard`'s "Assistant paused" and "Assistant resumed" labels (`app/Records/CustomerCard.php:333-334`) | `FrontDeskPrompt` reads the card, so these words are model input. |
+| Every file in `examples/example-hvac` | The model reads them and the walks were recorded against them. |
+| `FrontDeskPrompt`'s `'assistant'` turn role | The model API's chat role, not owner-facing words. |
 
 ---
 
